@@ -57,3 +57,20 @@ class BlackjackEnv:
 
         estado = self.obtener_estado()  
         return estado, 0, False
+
+    def plantarse_jugador(self):
+        #jugador decide plantarse, ahora es el turno del crupier
+        while self.calcular_valor_mano(self.mano_crupier) < 17:
+            self.repartir_carta(self.mano_crupier)
+
+        valor_jugador = self.calcular_valor_mano(self.mano_jugador)
+        valor_crupier = self.calcular_valor_mano(self.mano_crupier)
+
+        if valor_crupier > 21 or valor_jugador > valor_crupier:
+            recompensa = 1
+        elif valor_jugador == valor_crupier:
+            recompensa = 0
+        else:
+            recompensa = -1
+
+        return None, recompensa, True

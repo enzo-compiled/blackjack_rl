@@ -77,5 +77,53 @@ class TestBlackjack(unittest.TestCase):
         self.assertEqual(recompensa, -1)
         self.assertTrue(terminal)
 
+    def test_plantarse_jugador_gana(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 7]
+        juego.mano_crupier = [10, 6]
+
+        with patch("blackjack.enviroment.random.choice", return_value=10):
+            estado, recompensa, terminal = juego.plantarse_jugador()
+
+        self.assertIsNone(estado)
+        self.assertEqual(recompensa, 1) #cuprier = 26, perdió
+        self.assertTrue(terminal)
+
+    def test_plantarse_jugador_empata(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 7]
+        juego.mano_crupier = [10, 7]
+
+        estado, recompensa, terminal = juego.plantarse_jugador()
+
+        self.assertIsNone(estado)
+        self.assertEqual(recompensa, 0)
+        self.assertTrue(terminal)
+
+    def test_plantarse_jugador_pierde(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 7]
+        juego.mano_crupier = [10, 8]
+
+        estado, recompensa, terminal = juego.plantarse_jugador()
+
+        self.assertIsNone(estado)
+        self.assertEqual(recompensa, -1)
+        self.assertTrue(terminal)
+
+    def test_cuprier_se_planta(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 7]
+        juego.mano_crupier = [11, 6] #17 con as usable
+
+        with patch("blackjack.enviroment.random.choice") as carta:
+            estado, recompensa, terminal = juego.plantarse_jugador()
+
+        carta.assert_not_called()
+        self.assertEqual(juego.mano_crupier, [11, 6])
+        self.assertIsNone(estado)
+        self.assertEqual(recompensa, 0) # jugador = cuprier
+        self.assertTrue(terminal)
+
 if __name__ == "__main__":
     unittest.main()
