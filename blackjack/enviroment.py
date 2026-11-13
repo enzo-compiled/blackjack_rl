@@ -41,3 +41,19 @@ class BlackjackEnv:
         #primera carta cuprier es incluida en la observación del estado
         return (self.calcular_valor_mano(self.mano_jugador), 
                 self.mano_crupier[0], self.as_usable(self.mano_jugador))
+
+    def obtener_estado(self):
+        return (
+            self.calcular_valor_mano(self.mano_jugador),
+            self.mano_crupier[0],
+            self.as_usable(self.mano_jugador)
+        )
+    
+    def pedir_carta_jugador(self):
+        self.repartir_carta(self.mano_jugador)
+        if self.calcular_valor_mano(self.mano_jugador) > 21: 
+            #(estado siguiente, recompensa, estado terminal)
+            return None, -1, True
+
+        estado = self.obtener_estado()  
+        return estado, 0, False

@@ -53,5 +53,29 @@ class TestBlackjack(unittest.TestCase):
         self.assertEqual(juego.mano_jugador, [2, 4, 6])
         self.assertEqual(juego.mano_crupier, [3, 5])
 
+    def test_pedir_carta_jugador(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 5]
+        juego.mano_crupier = [10, 6]
+
+        with patch("blackjack.enviroment.random.choice", return_value=6): #jugador recibe 6
+            estado, recompensa, terminal = juego.pedir_carta_jugador()
+
+        self.assertEqual(estado, (21, 10, False))
+        self.assertEqual(recompensa, 0)
+        self.assertFalse(terminal)
+
+    def test_pedir_carta_jugador_se_pasa(self):
+        juego = BlackjackEnv()
+        juego.mano_jugador = [10, 8]
+        juego.mano_crupier = [10, 6]
+
+        with patch("blackjack.enviroment.random.choice", return_value=6):
+            estado, recompensa, terminal = juego.pedir_carta_jugador()
+
+        self.assertIsNone(estado)
+        self.assertEqual(recompensa, -1)
+        self.assertTrue(terminal)
+
 if __name__ == "__main__":
     unittest.main()
