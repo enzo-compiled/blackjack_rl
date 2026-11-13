@@ -1,9 +1,10 @@
-from blackjack.enviroment import Blackjack
+from blackjack.enviroment import BlackjackEnv
 import unittest
+from unittest.mock import patch
 
 class TestBlackjack(unittest.TestCase):
     def test_calcular_valor_mano(self):
-        juego = Blackjack()
+        juego = BlackjackEnv()
         self.assertEqual(juego.calcular_valor_mano([2, 3, 4]), 9)
         self.assertEqual(juego.calcular_valor_mano([10, 11]), 21)
         self.assertEqual(juego.calcular_valor_mano([11, 6]), 17)
@@ -17,7 +18,7 @@ class TestBlackjack(unittest.TestCase):
         self.assertEqual(juego.calcular_valor_mano([10, 10, 5]), 25)
 
     def test_repartir_carta(self):
-        juego = Blackjack()
+        juego = BlackjackEnv()
         mano = []
         carta = juego.repartir_carta(mano)
         self.assertIn(carta, juego.mazo)
@@ -25,7 +26,7 @@ class TestBlackjack(unittest.TestCase):
         self.assertEqual(mano, [carta])
 
     def test_repartir_carta_multiple(self):
-        juego = Blackjack()
+        juego = BlackjackEnv()
         mano = []
         for _ in range(5):
             carta = juego.repartir_carta(mano)
@@ -33,12 +34,24 @@ class TestBlackjack(unittest.TestCase):
         self.assertEqual(len(mano), 5)
 
     def test_as_usable(self):
-        juego = Blackjack()
+        juego = BlackjackEnv()
         self.assertTrue(juego.as_usable([11, 6]))
         self.assertTrue(juego.as_usable([11, 11, 11]))
         self.assertFalse(juego.as_usable([10, 5, 11]))
         self.assertFalse(juego.as_usable([11, 6, 10]))
+        self.assertTrue(juego.as_usable([11, 11, 9])) 
+        self.assertFalse(juego.as_usable([11, 11, 10]))
+        self.assertFalse(juego.as_usable([10, 7]))
 
+    def test_inicio_partida(self):
+        juego = BlackjackEnv()
+
+        with patch("blackjack.enviroment.random.choice", side_effect=[2, 3, 4, 5, 6, 7]):
+            estado = juego.inicio_partida()
+        
+        self.assertEqual(estado, (12, 3, False))
+        self.assertEqual(juego.mano_jugador, [2, 4, 6])
+        self.assertEqual(juego.mano_crupier, [3, 5])
 
 if __name__ == "__main__":
     unittest.main()

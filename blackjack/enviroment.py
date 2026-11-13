@@ -1,6 +1,6 @@
 import random
 
-class Blackjack:
+class BlackjackEnv:
     def __init__(self):
         self.mazo = [2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 10, 10, 11]
         self.mano_jugador = []
@@ -24,3 +24,20 @@ class Blackjack:
         ases = mano.count(11)
         ases_es_1 = sum(mano) - 10 * ases
         return ases > 0 and ases_es_1 + 10 <= 21
+
+    def inicio_partida(self):
+        #vaciar manos
+        self.mano_jugador = []
+        self.mano_crupier = []
+        #repartir dos cartas a cada jugador y al crupier
+        for i in range(2):
+            self.repartir_carta(self.mano_jugador)
+            self.repartir_carta(self.mano_crupier)
+
+        #repartir cartas al jugador hasta que tenga al menos 12 puntos
+        while self.calcular_valor_mano(self.mano_jugador) < 12:
+            self.repartir_carta(self.mano_jugador)
+
+        #primera carta cuprier es incluida en la observación del estado
+        return (self.calcular_valor_mano(self.mano_jugador), 
+                self.mano_crupier[0], self.as_usable(self.mano_jugador))
