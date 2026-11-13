@@ -13,8 +13,14 @@ class Blackjack:
 
     def calcular_valor_mano(self, mano):
         valor = sum(mano)
+        #un as puede valer 11 o 1, dependiendo del valor total de la mano.
         ases = mano.count(11)
         while valor > 21 and ases:
             valor -= 10
             ases -= 1
         return valor
+
+    def as_usable(self, mano):
+        ases = mano.count(11)
+        ases_es_1 = sum(mano) - 10 * ases
+        return ases > 0 and ases_es_1 + 10 <= 21
