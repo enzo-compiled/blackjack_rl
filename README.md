@@ -33,8 +33,14 @@ crupier y tiene un as usable. El modelo considera 200 combinaciones de estado.
 
 ## Requisitos y pruebas
 
-Se necesita Python 3. No hay que instalar dependencias adicionales. Desde la
-raíz del proyecto, ejecuta:
+Se necesita Python 3. Para generar gráficos con Seaborn y Matplotlib, instala
+las dependencias desde la raíz del proyecto:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Para ejecutar las pruebas:
 
 ```bash
 python -m unittest discover -s tests -v
@@ -68,9 +74,32 @@ python main.py --episodios 100000 --partidas 10000 --repeticiones 3 --semilla 42
 | `--repeticiones` | Entrenamientos y evaluaciones con distintas semillas | 1 |
 | `--semilla` | Semilla base para generar los experimentos | 42 |
 | `--tablas` | Muestra las estrategias de PD y MC | Desactivada |
+| `--graficos` | Guarda gráficos PNG sin abrir ventanas | Desactivada |
+| `--directorio-graficos` | Carpeta base para los gráficos | `graficos` |
 
 `--episodios`, `--partidas` y `--repeticiones` deben ser enteros positivos.
 Para ver las opciones disponibles, ejecuta `python main.py --help`.
+
+Para generar los gráficos:
+
+```bash
+python main.py --repeticiones 3 --graficos --directorio-graficos graficos
+```
+
+Cada ejecución crea una subcarpeta nueva en el directorio indicado, sin
+sobrescribir ejecuciones anteriores. Su ruta se imprime al finalizar. Contiene:
+
+- `politicas_001.png`, `politicas_002.png`, etc.: mapas de acciones de PD y MC
+  con y sin as usable, uno por repetición.
+- `resumen.png`: gráficos de líneas para recompensa media, tiempo y coincidencia
+  entre políticas, y gráficos de puntos para victorias, empates y derrotas.
+  Cada punto de resultados representa una repetición; se incluye la referencia.
+
+El tiempo de PD se mide una sola vez y se muestra como línea horizontal; MC se
+vuelve a entrenar en cada repetición. Las líneas entre repeticiones comparan
+ejecuciones con semillas distintas: no representan evolución del entrenamiento.
+No se abren ventanas ni se requiere un entorno gráfico. Sin `--graficos` el
+programa funciona desde la consola sin importar Seaborn ni Matplotlib.
 
 En cada repetición se crea y entrena un nuevo agente MC. Durante el entrenamiento,
 epsilon disminuye desde `1.0` hasta un mínimo de `0.05`; la evaluación utiliza
@@ -113,6 +142,7 @@ resultados de MC varían con el entrenamiento y los de evaluación son estimacio
 - `blackjack/pd.py`: modelo probabilístico e iteración de valores.
 - `blackjack/mc.py`: control Monte Carlo de primera visita.
 - `blackjack/evaluation.py`: evaluación y comparación de políticas.
+- `blackjack/graficos.py`: visualizaciones con Seaborn.
 - `main.py`: ejecución del experimento desde la línea de comandos.
 - `tests/`: pruebas del ambiente y de ambos métodos.
 

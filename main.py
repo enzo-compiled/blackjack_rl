@@ -1,6 +1,8 @@
 import argparse
 import random
+import tempfile
 import time
+from pathlib import Path
 
 from blackjack.enviroment import BlackjackEnv
 from blackjack.evaluation import (
@@ -57,7 +59,25 @@ def main():
     parser.add_argument(
         "--tablas", action="store_true", help="mostrar las políticas de PD y MC"
     )
+    parser.add_argument(
+        "--graficos", action="store_true", help="guardar gráficos PNG sin abrir ventanas"
+    )
+    parser.add_argument(
+        "--directorio-graficos", default="graficos",
+        help="carpeta donde crear una subcarpeta para los gráficos (por defecto: graficos)",
+    )
     args = parser.parse_args()
+
+    repeticiones = []
+    directorio_salida = None
+    if args.graficos:
+        from blackjack.graficos import (
+            graficar_politicas, graficar_resumen, guardar_figura,
+        )
+
+        directorio = Path(args.directorio_graficos)
+        directorio.mkdir(parents=True, exist_ok=True)
+        directorio_salida = Path(tempfile.mkdtemp(prefix="ejecucion_", dir=directorio))
 
     inicio = time.perf_counter()
     pd = BlackjackDP()
@@ -86,12 +106,14 @@ def main():
         )
         print(f"MC: inicialización y entrenamiento: {tiempo_mc:.3f} s")
 
+        resultados_metodos = {}
         for nombre, politica in (
             ("Programación dinámica", politica_pd),
             ("Monte Carlo", mc.politica),
             ("Referencia: plantarse desde 17", politica_17),
         ):
             resultados = evaluar_politica(politica, args.partidas, semilla_evaluacion)
+            resultados_metodos[nombre] = resultados
             mostrar_resultados(nombre, resultados)
 
         comparacion = comparar_politicas(politica_pd, mc.politica, pd)
@@ -115,6 +137,24 @@ def main():
             for as_usable in (False, True):
                 mostrar_tabla("PD", politica_pd, as_usable)
                 mostrar_tabla("MC", mc.politica, as_usable)
+
+        if args.graficos:
+            numero = repeticion + 1
+            repeticiones.append({
+                "numero": numero,
+                "resultados": resultados_metodos,
+                "tiempo_mc": tiempo_mc,
+                "comparacion": comparacion,
+            })
+            figura = graficar_politicas(politica_pd, mc.politica, numero)
+            guardar_figura(
+                figura, directorio_salida / f"politicas_{numero:03d}.png"
+            )
+
+    if args.graficos:
+        figura = graficar_resumen(repeticiones, tiempo_pd)
+        guardar_figura(figura, directorio_salida / "resumen.png")
+        print(f"\nGráficos guardados en: {directorio_salida}")
 
 
 if __name__ == "__main__":
