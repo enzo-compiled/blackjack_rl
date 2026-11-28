@@ -32,8 +32,8 @@ jobs:
           mkdir -p out
           cp 'informe y ppt/ppt_rl/main.pdf' out/presentacion.pdf
       - name: Guardar PDF
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: presentacion-blackjack
           path: out/presentacion.pdf
+          archive: false
           if-no-files-found: error
