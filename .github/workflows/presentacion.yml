@@ -1,0 +1,35 @@
+name: Compilar presentación
+
+on:
+  push:
+    paths:
+      - 'informe y ppt/ppt_rl/**'
+      - 'informe y ppt/figuras/**'
+      - '.github/workflows/presentacion.yml'
+  pull_request:
+    paths:
+      - 'informe y ppt/ppt_rl/**'
+      - 'informe y ppt/figuras/**'
+      - '.github/workflows/presentacion.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar presentación
+        uses: xu-cheng/latex-action@v4
+        with:
+          working_directory: informe y ppt/ppt_rl
+          root_file: main.tex
+          latexmk_use_xelatex: true
+      - name: Guardar PDF
+        uses: actions/upload-artifact@v4
+        with:
+          name: presentacion-blackjack
+          path: informe y ppt/ppt_rl/main.pdf
+          if-no-files-found: error

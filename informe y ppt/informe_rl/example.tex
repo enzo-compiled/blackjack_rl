@@ -1,0 +1,545 @@
+% Template:     Informe LaTeX
+% Documento:    Archivo de ejemplo
+% Versión:      8.4.9 (30/08/2026)
+% Codificación: UTF-8
+%
+% Autor: Pablo Pizarro R.
+%        pablo@ppizarror.com
+%
+% Manual template: [https://template-latex.github.io/informe]
+% Licencia MIT:    [https://opensource.org/licenses/MIT]
+
+% ------------------------------------------------------------------------------
+% NUEVA SECCIÓN
+% ------------------------------------------------------------------------------
+% Las secciones se inician con \section, si se quiere una sección sin número se
+% pueden usar las funciones \sectionanum (sección sin número) o la función
+% \sectionanumnoi para crear el mismo título sin numerar y sin aparecer en el índice
+\section{Estado del Arte}
+
+El aprendizaje por reforzamiento estudia cómo un agente puede seleccionar
+acciones en un entorno con el objetivo de maximizar la recompensa acumulada.
+Una forma habitual de describir estos problemas es mediante un proceso de
+decisión de Markov (MDP), definido por estados, acciones, probabilidades de
+transición y recompensas. En problemas episódicos, la interacción se divide en
+partidas que terminan y permiten comenzar un nuevo episodio
+\cite{suttonbarto2018}.
+
+El Blackjack es un problema de referencia para estudiar decisiones secuenciales
+bajo incertidumbre: el jugador conoce su mano y una carta del crupier, pero
+desconoce las cartas futuras y la carta oculta. En la formulación empleada en
+este proyecto, cada extracción se realiza con reposición, por lo que las
+probabilidades de las cartas no dependen de las extracciones anteriores. El
+estado se representa mediante la suma del jugador, la carta visible del crupier
+y la existencia de un as usable. Este modelo no representa una baraja finita
+en la que las cartas extraídas modifican las probabilidades futuras.
+
+Para obtener una política se comparan dos familias de métodos tabulares. La
+programación dinámica utiliza un modelo conocido del entorno para actualizar
+los valores de los estados; en particular, la iteración de valores aplica la
+ecuación de optimalidad de Bellman hasta que los valores cambian menos que una
+tolerancia. En contraste, los métodos Monte Carlo estiman retornos mediante
+episodios completos, sin requerir el modelo explícito de transición utilizado
+por programación dinámica \cite{suttonbarto2018}. Ambos métodos se aplican aquí
+a las mismas reglas, pero emplean distinta información para obtener la política.
+
+\newpage
+\section{Metodología}
+
+\subsection{Modelo del problema}
+
+Se implementó un ambiente de Blackjack en Python sin librerías de aprendizaje
+por reforzamiento. El conjunto de acciones es pedir una carta o plantarse. La
+recompensa terminal es $+1$ para una victoria, $-1$ para una derrota y $0$
+para un empate; las transiciones no terminales tienen recompensa $0$.
+
+El estado de decisión es $s=(p,c,u)$, donde $p$ es la suma del jugador entre
+12 y 21, $c$ es la carta visible del crupier entre 2 y 11 y $u$ indica si el
+jugador tiene un as usable. Un as usable cuenta como 11 sin que la suma supere
+21. Las tres variables dan lugar a $10 \times 10 \times 2=200$ estados y,
+considerando dos acciones, a 400 pares estado-acción. Si la suma inicial del
+jugador es menor que 12, el ambiente reparte automáticamente hasta alcanzar
+al menos 12 antes de solicitar una decisión.
+
+En cada extracción, los valores del 2 al 9 y el as tienen probabilidad
+$1/13$ cada uno; el valor 10 tiene probabilidad $4/13$, pues representa al
+10, la jota, la reina y el rey. El crupier pide mientras su suma sea menor
+que 17 y se planta con 17, incluso si tiene un as usable. No se incluyen
+división de manos, doblar ni un pago especial por blackjack natural.
+
+\subsection{Programación dinámica}
+
+La implementación calcula la distribución de los resultados finales del
+crupier para cada carta visible, considerando las posibilidades de su carta
+oculta y de las cartas posteriores. A continuación evalúa las dos acciones
+del jugador con las probabilidades conocidas del modelo. La iteración de
+valores emplea la siguiente actualización:
+
+\insertequation[\label{eqn:bellman-blackjack}]{
+V_{k+1}(s)=\max_{a}\sum_{s',r} p(s',r\mid s,a) \left[r+\gamma V_k(s')\right] 
+}
+
+Se utiliza $\gamma=1$ y, para un estado terminal, el valor futuro se considera
+cero. En cada iteración se calcula el valor esperado de pedir y de plantarse
+para todos los estados. El proceso termina cuando el mayor cambio entre
+valores sucesivos es inferior a $10^{-12}$, con un máximo de 1000 iteraciones.
+Finalmente, se selecciona la acción de mayor valor; ante un empate se elige
+plantarse. El resultado depende del modelo y las reglas descritas, no de
+partidas utilizadas como datos de entrenamiento.
+
+\subsection{Monte Carlo}
+
+Monte Carlo registra los pares estado-acción de cada partida y
+actualiza sus estimaciones al finalizar el episodio. Se utiliza primera
+visita: cada par se actualiza una sola vez por episodio. Como las recompensas
+intermedias son cero y $\gamma=1$, el retorno $G$ para cada decisión coincide
+con la recompensa terminal. Para cada par, el promedio se actualiza como:
+
+\insertequation[\label{eqn:mc-blackjack}]{
+N(s,a)\leftarrow N(s,a)+1,\qquad
+Q(s,a)\leftarrow Q(s,a)+\frac{G-Q(s,a)}{N(s,a)}
+}
+
+Durante el entrenamiento se usa una política $\epsilon$-greedy: con
+probabilidad $\epsilon$ se elige una acción al azar y, en caso contrario, se
+elige la acción de mayor valor estimado. El valor de $\epsilon$ comienza en
+1, se multiplica por $0{,}99995$ después de cada episodio y tiene un mínimo de
+0,05 Para evaluar, se extrae una política sin exploración que elige la acción de mayor valor estimado.
+
+\subsection{Diseño experimental}
+
+Se realizaron cinco entrenamientos independientes de Monte Carlo de 100\,000
+episodios cada uno, con semillas de entrenamiento 42 a 46. La política de
+programación dinámica se calculó una vez. En cada repetición se evaluaron PD,
+MC y una política de referencia que pide con menos de 17 y se planta desde 17,
+en 10\,000 partidas nuevas por política. Las semillas de evaluación fueron
+47 a 51, respectivamente. Para cada repetición se usó la misma semilla de
+evaluación para las tres políticas, aunque esto no empareja necesariamente
+las partidas: las políticas pueden consumir distintas cantidades de cartas.
+
+Se registraron los porcentajes de victorias, empates y derrotas, y la
+recompensa media, calculada como $(\text{victorias}-\text{derrotas})/n$.
+Además, se midieron la coincidencia entre acciones de PD y MC en los 200
+estados, la pérdida media de valor de la acción elegida por MC según el modelo
+de PD y el número de pares estado-acción sin visitas durante el entrenamiento.
+Los tiempos corresponden a la construcción y resolución de PD y a la
+inicialización y entrenamiento de MC, respectivamente; no incluyen la
+evaluación ni la generación de gráficos.
+
+
+\newpage
+\section{Resultados}
+
+\subsection{Rendimiento de las políticas}
+
+La Tabla \ref{tab:resultados-blackjack} presenta el promedio de los resultados
+de las cinco repeticiones. La recompensa media es el promedio de las
+recompensas medias observadas en cada evaluación. La comparación de
+porcentajes se realiza con la misma cantidad de partidas para cada política.
+
+\begin{table}[H]
+	\centering
+	\caption{Resultados medios de cinco evaluaciones por política.}
+	\label{tab:resultados-blackjack}
+	\begin{tabular}{lrrrr}
+		\hline
+		Política & Victorias & Empates & Derrotas & Recompensa \\
+		& (\%) & (\%) & (\%) & media \\
+		\hline
+		Programación dinámica & 43,55 & 9,34 & 47,11 & $-0{,}0356$ \\
+		Monte Carlo & 43,02 & 8,39 & 48,59 & $-0{,}0557$ \\
+		Referencia (17) & 40,62 & 10,48 & 48,90 & $-0{,}0829$ \\
+		\hline
+	\end{tabular}
+\end{table}
+
+En estas ejecuciones, PD obtuvo la mayor recompensa media en cada repetición.
+Las recompensas medias de PD oscilaron entre $-0{,}0439$ y $-0{,}0247$;
+las de MC, entre $-0{,}0623$ y $-0{,}0521$. Ambas políticas presentaron, en
+promedio, una recompensa superior a la estrategia de referencia. Los valores
+negativos indican que, bajo esta evaluación y estas reglas, se observaron
+más derrotas que victorias.
+
+\insertimage[\label{img:resumen-blackjack}]{../figuras/resumen.png}{width=0.95\textwidth}{Resumen de las cinco repeticiones: recompensa media y resultados de evaluación, tiempos y coincidencia de acciones. Las líneas unen ejecuciones distintas, no etapas sucesivas de un mismo entrenamiento.}
+
+\subsection{Políticas y tiempo de ejecución}
+
+La coincidencia de las acciones de MC con PD fue de 87,0\%, 87,0\%, 86,0\%,
+90,5\% y 87,0\%, con un promedio de 87,5\%. La pérdida media de valor por
+estado según PD fue aproximadamente 0,0207, promediada entre repeticiones.
+En los cinco entrenamientos se visitaron los 400 pares estado-acción al menos
+una vez. Esto no implica que todos hayan sido visitados con la misma frecuencia
+ni que sus estimaciones sean igualmente precisas.
+
+La Figura \ref{img:politicas-blackjack} muestra las políticas de la primera
+repetición para manos con y sin as usable. Las filas corresponden a la suma del
+jugador y las columnas a la carta visible del crupier; P indica pedir y S,
+plantarse. Los demás mapas se generaron para las otras repeticiones.
+
+\insertimage[\label{img:politicas-blackjack}]{../figuras/politicas_001.png}{width=0.85\textwidth}{Políticas de programación dinámica y Monte Carlo en la primera repetición.}
+
+En la ejecución realizada, el cálculo de PD tomó 0,019 s y el entrenamiento
+de MC entre 0,523 y 0,808 s por repetición. Estos tiempos son mediciones
+puntuales dependientes del equipo y de la carga del sistema; PD se midió una
+sola vez, por lo que no se dispone de su variabilidad entre repeticiones.
+
+
+\newpage
+\section{Discusión}
+
+Los resultados son coherentes con el papel de PD como referencia para el modelo
+conocido: su política obtuvo una recompensa media de evaluación mayor que MC
+en las cinco repeticiones observadas. No obstante, se trata de estimaciones
+obtenidas mediante simulación; cinco repeticiones y una única configuración de
+entrenamiento no bastan para afirmar significancia estadística ni establecer
+una diferencia general para todas las configuraciones.
+
+Monte Carlo obtuvo políticas similares a la de PD en una parte importante del
+espacio de estados, pero la coincidencia de acciones no describe por sí sola
+la magnitud de la diferencia. Una discrepancia puede tener poco efecto si los
+valores de pedir y plantarse son cercanos, y el promedio sobre estados da el
+mismo peso a estados frecuentes y poco frecuentes. La pérdida de valor
+calculada con PD aporta una comparación adicional, aunque tampoco equivale
+directamente a la diferencia total de recompensa entre políticas.
+
+El entrenamiento mantuvo un mínimo de exploración de 0,05 y la política
+evaluada fue la versión sin exploración. Además, el algoritmo usa promedios
+de retornos obtenidos mientras la política de comportamiento cambia. La
+visita de todos los pares al menos una vez no garantiza convergencia ni
+precisión uniforme, en particular para pares poco frecuentes. Sería útil
+repetir el experimento con más semillas y diferentes cantidades de episodios,
+y examinar las frecuencias de visita por estado-acción.
+
+La comparación de tiempos también debe interpretarse con cautela: PD utiliza
+el modelo de probabilidades y MC obtiene experiencia mediante simulación.
+Sus costos medidos corresponden, por tanto, a tareas distintas y dependen de
+la implementación. El modelo de baraja infinita, la ausencia de otras
+acciones y las reglas de recompensa restringen la aplicación de estas
+conclusiones a la variante de Blackjack estudiada.
+
+\newpage
+\section{Conclusión}
+
+Se implementaron y compararon dos métodos para obtener políticas de Blackjack:
+iteración de valores con un modelo conocido y control Monte Carlo de primera
+visita con exploración $\epsilon$-greedy. Ambos se evaluaron en el mismo
+ambiente, junto con una estrategia de referencia basada en plantarse desde 17.
+
+En la configuración analizada, PD obtuvo una recompensa media de $-0{,}0356$,
+frente a $-0{,}0557$ de MC y $-0{,}0829$ de la referencia. MC coincidió en
+promedio con el 87,5\% de las decisiones de PD. Estas observaciones muestran
+que el agente Monte Carlo aprendió una política comparable bajo las reglas
+implementadas, pero no demuestran que haya alcanzado la política óptima.
+Como trabajo futuro se propone ampliar el número de semillas y episodios,
+estudiar la cobertura de visitas y contrastar el rendimiento con intervalos
+de incertidumbre antes de generalizar los resultados.
+
+% SUB-SECCIÓN
+% Las sub-secciones se inician con \subsection, si se quiere una sub-sección
+% sin número se pueden usar las funciones \subsectionanum (nuevo subtítulo sin
+% numeración) o la función \subsectionanumnoi para crear el mismo subtítulo sin
+% numerar y sin aparecer en el índice
+\subsection{Una breve introducción}
+	
+	Este es un párrafo, puede contener múltiples \quotes{Expresiones} así como fórmulas o referencias\footnote{Las referencias se hacen utilizando la expresión \texttt{\textbackslash label}\{etiqueta\}.} como \eqref{eqn:identidad-imposible} o (\ref{img:anexo-2}). A continuación se muestra un ejemplo de inserción de imágenes (como la Figura \ref{img:testimage}) con el comando \href{https://template-latex.github.io/informe.html#hlp-imagen}{\textbackslash insertimage}:
+
+	% Esta instrucción, añadida en la v6.5.5 permite cambiar el título de cada
+	% objeto en el índice de cada objeto. Este título es solo válido hasta el
+	% primer objeto que lo llame, luego este se restablecerá. Por mientras solo
+	% se ofrece compatibilidad para las funciones de imágenes. Los entornos como
+	% images o sourcecode aún no tienen compatibilidad
+	\setindexcaption{Título de la imagen en el índice.}
+
+	% Para insertar una imagen se puede usar la función \insertimage la cual
+	% toma un primer parámetro opcional para definir una etiqueta (dentro de
+	% los corchetes), luego toma la dirección de la imagen, sus parámetros
+	% (en este caso se definió la escala de 0.12) y una leyenda opcional
+	\insertimage[\label{img:testimage}]{ejemplos/test-image.png}{scale=0.12}{Where are you? de \quotes{Internet}.}
+
+	A continuación\footnote{Como se puede observar las funciones \texttt{\textbackslash insert...} añaden un párrafo automáticamente.} se muestra un ejemplo de inserción de ecuaciones simples con el comando \href{https://template-latex.github.io/informe.html#hlp-formulae}{\textbackslash insertequation}:
+
+	% Se inserta una ecuación, el primer parámetro entre [] es opcional
+	% (permite identificar con una etiqueta para poder referenciarlo después
+	% con \ref), seguido de aquello se escribe la ecuación en modo bruto sin signos $
+	\insertequation[\label{eqn:identidad-imposible}]{\pow{a}{k}=\pow{b}{k}+\pow{c}{k} \quad \forall k>2}
+
+	% Notar que no se requiere añadir un salto de línea después de insertar una imagen
+	Este template \cite{template} ha sido diseñado para que sea completamente compatible con editores \LaTeX\ para escritorio y de manera online\scite{overleaf}. La compilación es realizada siempre usando las últimas versiones de las librerías, además se incluyen los parches oficiales para corregir eventuales \textit{warnings}. \\
+
+	Este es un nuevo párrafo. Para crear uno basta con usar \textbackslash\textbackslash\ en el anterior, lo que fuerza una nueva línea. También se pueden insertar con el comando \texttt{\textbackslash newp} si el compilador de latex arroja una alerta del tipo \textit{Underfull \textbackslash hbox (badness 10000) in paragraph at lines ...}
+
+% SUB-SECCIÓN
+\subsection{Añadiendo tablas}
+
+	También puedes usar tablas, ¡Crearlas es muy fácil!. Puedes usar el plugin \href{https://www.ctan.org/tex-archive/support/excel2latex}{Excel2Latex} \cite{excel2latex} de Excel para convertir las tablas a \LaTeX\ o bien utilizar el \quotes{creador de tablas online} \cite{tablesgenerator}.
+
+	% Tabla generada con el plugin Excel2Latex
+	\begin{table}[H]
+		\centering
+		\caption{Ejemplo de tablas.}
+		\begin{tabular}{ccc}
+			\hline
+			\textbf{Columna 1} & \textbf{Columna 2} & \textbf{Columna 3} \bigstrut\\
+			\hline
+			$\omega$ & $\nu$ & $\delta$ \bigstrut[t]\\
+			$\xi$ & $\kappa$ & $\varpi$ \bigstrut[b] \\
+			\hline
+		\end{tabular}
+		\label{tab:tabla-1}
+	\end{table}
+
+
+% ------------------------------------------------------------------------------
+% NUEVA SECCIÓN
+% ------------------------------------------------------------------------------
+\clearpage
+\section{Aquí un nuevo tema}
+
+% SUB-SECCIÓN
+\subsection{Haciendo informes como un profesional}
+
+	% Se inserta una imagen flotante en la izquierda del documento con
+	% \insertimageleft, al igual que las demás funciones, el primer parámetro
+	% es opcional, luego viene la ubicación de la imagen, seguido de la escala
+	% (un 30% del ancho de página) y por último su leyenda. Para insertar una
+	% imagen flotante en la derecha se utiliza \insertimageright usando los
+	% mismos parámetros
+	\insertimageleft[\label{img:imagen-izquierda}]{ejemplos/test-image-wrap}{0.3}{Apolo flotando a la izquierda.}
+
+	~ \lipsum[1] \\
+
+	% Párrafos de ejemplo
+	\lipsum[115]
+
+	% Agrega una ecuación en el índice
+	\insertindexequation[\label{eqn:formulasinsentido}]{\int_{a}^{b} f(x) \dd{x} = \fracnpartial{f(x)}{x}{\eta} \cdotp \textstyle \sum_{x=a}^{b} f(x)\cancelto{1+\frac{\epsilon}{k}}{\bigp{1+\Delta x}}}{Ecuación sin sentido.}
+
+	% Inserta una definición, compatibilidad con otros templates
+	\begin{defn}[ver \cite{einstein}]
+		Definición definitiva
+		$$\frac{d}{dx}\int_a^xf(y)dy=f(x)$$
+	\end{defn}
+
+	\lipsum[115]
+
+% Inserta un subtítulo sin número
+\subsection{Otros párrafos más normales}
+
+	% Párrafos
+	\lipsum[7]
+
+	% Se inserta una ecuación larga con el entorno gathered (1 solo número de ecuación)
+	\insertgathered[\label{eqn:eqn-larga}]{
+		\lpow{\Lambda}{f} = \frac{L\cdot f}{W} \cdot \frac{\pow{\lpow{Q}{e}}{2}}{8 \pow{\pi}{2} \pow{W}{4} g} + \sum_{i=1}^{l} \frac{f \cdot \bigp{M - d}}{l \cdot W} \cdot \underequal{\frac{\pow{\bigp{\lpow{Q}{e}- i\cdot Q}}{2}}{8 \pow{\pi}{2} \pow{W}{4} g}}{\sim \A}\\
+		Q_e = 2.5Q \cdot \int_{0}^{e} V(x) \dd{x} + \aasin{\biggp{1+\frac{1}{1-e}}}
+	}
+
+	% Nuevo párrafo
+	\lipsum[2]
+
+	% Se inserta un multicols, con esto se pueden escribir párrafos en varias columnas
+	\begin{multicols}{2}
+
+		% Párrafo 1
+		\lipsum[4]
+
+		% Ecuación encerrada en una caja
+		\insertequation[]{ \boxed{f(x) = \fracdpartial{u}{t}} }
+		
+		% Párrafo 2
+		\lipsum[5]
+
+	\end{multicols}
+
+% SUB-SECCIÓN
+\subsection{Ejemplos de inserción de código fuente}
+
+	% A continuación se crea una función auxiliar, esta es una herramienta
+	% extremadamente importante y muy útil. Esta función de ejemplo toma dos
+	% parámetros, uno es el lenguaje del código fuente, el segundo el
+	% identificador en el manual
+	\newcommand{\insertsrcmanual}[2]{\href{https://template-latex.github.io/informe.html?srctype=#1\#hlp-srccode}{#2}}
+
+	El template permite la inserción de los siguientes lenguajes de programación de forma nativa: \insertsrcmanual{abap}{ABAP}, \insertsrcmanual{ada}{Ada}, \insertsrcmanual{assemblerx64}{Assembler x64}, \insertsrcmanual{assemblerx86}{Assembler x86[masm]}, \insertsrcmanual{awk}{Awk}, \insertsrcmanual{bash}{Bash}, \insertsrcmanual{basic}{Basic}, \insertsrcmanual{c}{C}, \insertsrcmanual{caml}{Caml}, \insertsrcmanual{cmake}{CMake}, \insertsrcmanual{cobol}{Cobol}, \insertsrcmanual{cpp}{C++}, \insertsrcmanual{csharp}{C\#}, \insertsrcmanual{css}{CSS}, \insertsrcmanual{csv}{CSV}, \insertsrcmanual{cuda}{CUDA}, \insertsrcmanual{dart}{Dart}, \insertsrcmanual{docker}{Docker}, \insertsrcmanual{elisp}{Elisp}, \insertsrcmanual{elixir}{Elixir}, \insertsrcmanual{erlang}{Erlang}, \insertsrcmanual{fortran}{Fortran}, \insertsrcmanual{fsharp}{F\#}, \insertsrcmanual{glsl}{GLSL}, \insertsrcmanual{gnuplot}{Gnuplot}, \insertsrcmanual{go}{Go}, \insertsrcmanual{haskell}{Haskell}, \insertsrcmanual{html}{HTML}, \insertsrcmanual{ini}{INI}, \insertsrcmanual{java}{Java}, \insertsrcmanual{javascript}{Javascript}, \insertsrcmanual{json}{JSON}, \insertsrcmanual{julia}{Julia}, \insertsrcmanual{kotlin}{Kotlin}, \insertsrcmanual{latex}{LaTeX}, \insertsrcmanual{lisp}{Lisp}, \insertsrcmanual{llvm}{LLVM}, \insertsrcmanual{lua}{Lua}, \insertsrcmanual{make}{Make}, \insertsrcmanual{maple}{Maple}, \insertsrcmanual{mathematica}{Mathematica}, \insertsrcmanual{matlab}{Matlab}, \insertsrcmanual{mercury}{Mercury}, \insertsrcmanual{modula2}{Modula-2}, \insertsrcmanual{objectivec}{Objective-C}, \insertsrcmanual{octave}{Octave}, \insertsrcmanual{opencl}{OpenCL}, \insertsrcmanual{opensees}{OpenSees}, \insertsrcmanual{pascal}{Pascal}, \insertsrcmanual{perl}{Perl}, \insertsrcmanual{php}{PHP}, \insertsrcmanual{plaintext}{Texto plano}, \insertsrcmanual{postscript}{PostScript}, \insertsrcmanual{powershell}{Powershell}, \insertsrcmanual{prolog}{Prolog}, \insertsrcmanual{promela}{Promela}, \insertsrcmanual{pseudocode}{Pseudocódigo}, \insertsrcmanual{python}{Python}, \insertsrcmanual{qsharp}{Q\#}, \insertsrcmanual{r}{R}, \insertsrcmanual{racket}{Racket}, \insertsrcmanual{reil}{Reil}, \insertsrcmanual{ruby}{Ruby}, \insertsrcmanual{rust}{Rust}, \insertsrcmanual{scala}{Scala}, \insertsrcmanual{scheme}{Scheme}, \insertsrcmanual{scilab}{Scilab}, \insertsrcmanual{simula}{Simula}, \insertsrcmanual{sparql}{SPARQL}, \insertsrcmanual{sql}{SQL}, \insertsrcmanual{swift}{Swift}, \insertsrcmanual{tcl}{TCL}, \insertsrcmanual{vbscript}{VBScript}, \insertsrcmanual{verilog}{Verilog}, \insertsrcmanual{vhdl}{VHDL} y \insertsrcmanual{xml}{XML}. \\
+
+	Para insertar un código fuente se debe usar el entorno \texttt{sourcecode}, o el entorno \texttt{sourcecodep} si es que se quiere utilizar parámetros adicionales. A continuación se presenta un ejemplo de inserción de código fuente en Python (Código \ref{codigo-python}), Java y Matlab:
+
+% Se define el lenguaje del código. Cuidado: Los códigos en LaTeX son sensibles
+% a las tabulaciones y espacios en blanco
+\begin{sourcecode}[\label{codigo-python}]{python}{Ejemplo en Python.}
+import numpy as np
+
+def incmatrix(genl1, genl2):
+	m, n = len(genl1), len(genl2)
+	VT = np.zeros((n*m, 1), int) # Comentario
+\end{sourcecode}
+
+\begin{sourcecode}[]{java}{Ejemplo en Java.}
+import javax.servlet.*;
+
+// Hola mundo
+public class Hola extends GenericServlet {
+	public void service(ServletRequest request, ServletResponse response)
+	throws ServletException, IOException{
+		PrintWriter pw = response.getWriter();
+		pw.println("Hola, mundo!");
+	}
+}
+\end{sourcecode}
+
+\begin{sourcecode}{matlab}{Ejemplo en Matlab.}
+% Se crea gráfico
+f = figure(1); hold on; movegui(f, 'center');
+
+fad = ones(1, NDATOS); % Arreglo para el FAD
+for i = 1:NDATOS
+	[t, u_t, ~, ~] = main(BETA(j), r(i), M, K, F0, 0);
+	fad(i) = max(abs(u_t)) / uf0;
+end
+\end{sourcecode}
+
+% SUB-SECCIÓN
+\subsection{Agregando múltiples imágenes}
+
+	El template ofrece el entorno \href{https://template-latex.github.io/informe#hlp-images}{images} que permite insertar múltiples imágenes de una manera muy sencilla. Para crear imágenes múltiples se deben usar las siguientes instrucciones:
+
+\begin{sourcecode}{latex}{}
+\begin{images}[\label{imagenmultiple}]{Ejemplo de imagen múltiple.}
+	\addimage[\label{ciudadfoto}]{ejemplos/test-image}{width=6.5cm}{Ciudad}
+	\addimageanum{ejemplos/test-image-wrap}{width=5cm}
+	\imagesnewline
+	\addimage{ejemplos/test-image}{width=12cm}{Ciudad más grande}
+\end{images}
+\end{sourcecode}
+
+	Obteniendo así: \\
+
+	\begin{images}{Ejemplo de imagen múltiple.}
+		\addimage{ejemplos/test-image}{width=6.5cm}{Ciudad}
+		\addimageanum{ejemplos/test-image-wrap}{width=5cm}
+		\imagesnewline
+		\addimage{ejemplos/test-image}{width=12cm}{Ciudad más grande}
+	\end{images}
+
+
+% ------------------------------------------------------------------------------
+% NUEVA SECCIÓN
+% ------------------------------------------------------------------------------
+% Inserta una sección sin número
+\clearpage
+\sectionanum{Más ejemplos}
+
+% Inserta un subtítulo sin número
+\subsectionanum{Listas y Enumeraciones}
+
+	Hacer listas enumeradas con \LaTeX\ es muy fácil con el template\footnote{También puedes revisar el manual de las enumeraciones en \url{https://template-latex.github.io/doc/enumitem.pdf}.}, para ello debes usar el comando \texttt{\textbackslash begin\{enumerate\}}, cada elemento comienza por \texttt{\textbackslash item}, resultando así:
+
+	\begin{enumerate}
+		\item Grecia
+		\item Abracadabra
+		\item Manzanas
+	\end{enumerate}
+
+	También se puede cambiar el tipo de enumeración, se pueden usar letras, números romanos, entre otros. Esto se logra cambiando el \textbf{label} del objeto \texttt{enumerate}. A continuación se muestra un ejemplo usando letras con el estilo \texttt{\textbackslash alph}\footnote{Con \texttt{\textbackslash Alph} las letras aparecen en mayúscula.}, números romanos con \texttt{\textbackslash roman}\footnote{Con \texttt{\textbackslash Roman} los números romanos salen en mayúscula.} o números griegos con \texttt{\textbackslash greek}\footnote{Una característica propia del template, con \texttt{\textbackslash Greek} las letras griegas están escritas en mayúscula.}:
+
+	\begin{multicols}{3}
+		\begin{enumeratebf}[label=\alph*) ] % Fuente en negrita
+			\item Peras
+			\item Manzanas
+			\item Naranjas
+		\end{enumeratebf}
+
+		\begin{enumerate}[label=\roman*) ]
+			\item Rojo
+			\item Café
+			\item Morado
+		\end{enumerate}
+
+		\begin{enumerate}[label=\greek*) ]
+			\item Matemáticas
+			\item Lenguaje
+			\item Filosofía
+		\end{enumerate}
+	\end{multicols}
+
+	Para hacer listas sin numerar con \LaTeX\ hay que usar el comando \texttt{\textbackslash begin\{itemize\}}, cada elemento empieza por \texttt{\textbackslash item}, resultando:
+
+	\begin{multicols}{3}
+		\begin{itemize}[label={--}]
+			\item Peras
+			\item Manzanas
+			\item Naranjas
+		\end{itemize}
+
+		\begin{enumerate}[label={*}]
+			\item Rojo
+			\item Café
+			\item Morado
+		\end{enumerate}
+
+		\begin{itemize}
+			\item Árboles
+			\item Pasto
+			\item Flores
+		\end{itemize}
+	\end{multicols}
+
+% Inserta un subtítulo sin número
+\subsectionanum{Otros}
+
+	Recuerda revisar el manual de todas las funciones y configuraciones de este template visitando el siguiente link: \url{https://template-latex.github.io/informe}. Si encuentras un error en el template, puedes abrir un nuevo issue a través de su página en GitHub.
+
+
+% ------------------------------------------------------------------------------
+% REFERENCIAS, revisar configuración \stylecitereferences
+% ------------------------------------------------------------------------------
+\clearpage
+\bibliography{library}
+
+
+% ------------------------------------------------------------------------------
+% ANEXO
+% ------------------------------------------------------------------------------
+\begin{appendixd}
+
+	\section{Cálculos realizados}
+
+	\subsection{Metodología}
+
+	\lipsum[1] \eqref{eqn:identidad-imposible}
+
+	% Imagen, se numerará automáticamente con la letra del anexo según
+	% la configuración \appendixindepobjnum
+	\insertimage[\label{img:anexo-2}]{ejemplos/test-image.png}{scale=0.19}{Imagen en anexo.}
+
+	\subsection{Resultados}
+
+	\lipsum[10]
+
+	% Tablas
+	\enabletablerowcolor[2] % Activa el color de celda
+	\begin{table}[H]
+		\begin{threeparttable}
+		\centering
+		\caption{Tabla de cálculo.}
+		\begin{tabular}{T{2cm}ccC{4cm}}
+			\hline
+			\textbf{Elemento} & $\epsilon_i$ & \textbf{Valor} & \textbf{Descripción} \bigstrut \\
+			\hline
+			A     & 10    & 3,14$\pi$ & Valor muy interesante\tnote{a} \\
+			B     & 20    & 6 & Segundo elemento \\
+			C     & 30    & 7 & Tercer elemento\tnote{1} \\
+			D     & 150    & 10 & Sin descripción \\
+			E     & 0    & 0 & Cero \\
+			\hline
+			\end{tabular}
+		\begin{tablenotes}
+			\item[a] Este elemento tiene una descripción debajo de la tabla
+			\item[1] Más comentarios
+		\end{tablenotes}
+		\end{threeparttable}
+		\label{tab:anexo-1}
+	\end{table}
+	\disabletablerowcolor % Desactiva el color de celda
+
+\end{appendixd}

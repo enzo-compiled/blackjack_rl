@@ -223,3 +223,25 @@ __marimo__/
 .streamlit/secrets.toml
 
 *.png
+
+#Imágenes necesarias para compilar los documentos
+!/informe y ppt/figuras/*.png
+!/informe y ppt/informe_rl/img/**/*.png
+!/informe y ppt/informe_rl/img/*.png
+!/informe y ppt/ppt_rl/docs/*.png
+
+#Archivos auxiliares de LaTeX
+*.aux
+*.out
+*.toc
+*.nav
+*.snm
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.run.xml
+*.bcf
+/informe y ppt/informe_rl/main.pdf
+/informe y ppt/ppt_rl/main.pdf

@@ -1,0 +1,79 @@
+% Template:     Informe LaTeX
+% Documento:    Archivo principal
+% Versión:      8.4.9 (30/08/2026)
+% Codificación: UTF-8
+%
+% Autor: Pablo Pizarro R.
+%        pablo@ppizarror.com
+%
+% Manual template: [https://template-latex.github.io/informe]
+% Licencia MIT:    [https://opensource.org/licenses/MIT]
+% CREACIÓN DEL DOCUMENTO
+\documentclass[
+	spanish, % Idioma: spanish, english, etc.
+	letterpaper, oneside
+]{article}
+
+% INFORMACIÓN DEL DOCUMENTO
+\def\documenttitle {Blackjack RL}
+\def\documentsubtitle {}
+\def\documentsubject {Uso de Aprendizaje Reforzado usando Monte Carlo y Programación Dinámica}
+
+\def\documentauthor {enzo}
+\def\coursename {Aprendizaje Reforzado}
+\def\coursecode {COM50100-1}
+
+\def\universityname {Universidad de O'Higgins}
+\def\universityfaculty {Instituto de Ciencias de la Ingenieria}
+\def\universitydepartment {Ingeniería Civil en Computación}
+\def\universitydepartmentimage {img/uoh}
+\def\universitydepartmentimagecfg {height=1.27cm}
+\def\universitylocation {Rancagua, Chile.}
+
+% INTEGRANTES, PROFESORES Y FECHAS
+\def\authortable {
+	\begin{tabular}{ll}
+		Autor:
+		& \begin{tabular}[t]{l}
+			Enzo Vásquez C. \\
+		\end{tabular} \\
+		Profesor:
+		& \begin{tabular}[t]{l}
+			Matías Pastene O.
+		\end{tabular} \\
+		& \\
+		\multicolumn{2}{l}{Fecha de realización: \today} \\
+		\multicolumn{2}{l}{Fecha de entrega: \today} \\
+		\multicolumn{2}{l}{\universitylocation}
+	\end{tabular}
+}
+
+% IMPORTACIÓN DEL TEMPLATE
+\input{template}
+
+% INICIO DE PÁGINAS
+\begin{document}
+
+% PORTADA
+\templatePortrait
+
+% CONFIGURACIÓN DE PÁGINA Y ENCABEZADOS
+\templatePagecfg
+
+% RESUMEN O ABSTRACT
+\begin{abstractd}
+	Estoy pensando
+\end{abstractd}
+
+% TABLA DE CONTENIDOS - ÍNDICE
+\templateIndex
+
+% CONFIGURACIONES FINALES
+\templateFinalcfg
+
+% ======================= INICIO DEL DOCUMENTO =======================
+
+\input{example} % Ejemplo, se puede borrar
+
+% FIN DEL DOCUMENTO
+\end{document}
