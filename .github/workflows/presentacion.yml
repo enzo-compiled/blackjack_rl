@@ -27,9 +27,13 @@ jobs:
           working_directory: informe y ppt/ppt_rl
           root_file: main.tex
           latexmk_use_xelatex: true
+      - name: Preparar PDF en out
+        run: |
+          mkdir -p out
+          cp 'informe y ppt/ppt_rl/main.pdf' out/presentacion.pdf
       - name: Guardar PDF
         uses: actions/upload-artifact@v4
         with:
           name: presentacion-blackjack
-          path: informe y ppt/ppt_rl/main.pdf
+          path: out/presentacion.pdf
           if-no-files-found: error
