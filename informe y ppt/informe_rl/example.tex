@@ -26,7 +26,7 @@ partidas que terminan y permiten comenzar un nuevo episodio
 \cite{suttonbarto2018}.
 
 El Blackjack es un problema de referencia para estudiar decisiones secuenciales
-bajo incertidumbre: el jugador conoce su mano y una carta del crupier, pero
+bajo incertidumbre, el jugador conoce su mano y una carta del crupier, pero
 desconoce las cartas futuras y la carta oculta. En la formulación empleada en
 este proyecto, cada extracción se realiza con reposición, por lo que las
 probabilidades de las cartas no dependen de las extracciones anteriores. El
@@ -34,7 +34,7 @@ estado se representa mediante la suma del jugador, la carta visible del crupier
 y la existencia de un as usable. Este modelo no representa una baraja finita
 en la que las cartas extraídas modifican las probabilidades futuras.
 
-Para obtener una política se comparan dos familias de métodos tabulares. La
+Para obtener una política se comparan dos familias de métodos. La
 programación dinámica utiliza un modelo conocido del entorno para actualizar
 los valores de los estados; en particular, la iteración de valores aplica la
 ecuación de optimalidad de Bellman hasta que los valores cambian menos que una
@@ -65,7 +65,7 @@ En cada extracción, los valores del 2 al 9 y el as tienen probabilidad
 $1/13$ cada uno; el valor 10 tiene probabilidad $4/13$, pues representa al
 10, la jota, la reina y el rey. El crupier pide mientras su suma sea menor
 que 17 y se planta con 17, incluso si tiene un as usable. No se incluyen
-división de manos, doblar ni un pago especial por blackjack natural.
+división de manos, doblar ni un pago especial por blackjack natural, es decir, solo las reglas normales.
 
 \subsection{Programación dinámica}
 
@@ -84,8 +84,7 @@ cero. En cada iteración se calcula el valor esperado de pedir y de plantarse
 para todos los estados. El proceso termina cuando el mayor cambio entre
 valores sucesivos es inferior a $10^{-12}$, con un máximo de 1000 iteraciones.
 Finalmente, se selecciona la acción de mayor valor; ante un empate se elige
-plantarse. El resultado depende del modelo y las reglas descritas, no de
-partidas utilizadas como datos de entrenamiento.
+plantarse.
 
 \subsection{Monte Carlo}
 
@@ -100,9 +99,9 @@ N(s,a)\leftarrow N(s,a)+1,\qquad
 Q(s,a)\leftarrow Q(s,a)+\frac{G-Q(s,a)}{N(s,a)}
 }
 
-Durante el entrenamiento se usa una política $\epsilon$-greedy: con
-probabilidad $\epsilon$ se elige una acción al azar y, en caso contrario, se
-elige la acción de mayor valor estimado. El valor de $\epsilon$ comienza en
+Durante el entrenamiento se usa una política $\epsilon$-greedy, con
+probabilidad $\epsilon$ se elige una acción al azar (exploración) y, en caso contrario, se
+elige la acción de mayor valor estimado (explotación). El valor de $\epsilon$ comienza en
 1, se multiplica por $0{,}99995$ después de cada episodio y tiene un mínimo de
 0,05. Para evaluar, se extrae una política sin exploración que elige la acción de mayor valor estimado.
 
@@ -122,8 +121,7 @@ Además, se midieron la coincidencia entre acciones de PD y MC en los 200
 estados, la pérdida media de valor de la acción elegida por MC según el modelo
 de PD y el número de pares estado-acción sin visitas durante el entrenamiento.
 Los tiempos corresponden a la construcción y resolución de PD y a la
-inicialización y entrenamiento de MC, respectivamente; no incluyen la
-evaluación ni la generación de gráficos.
+inicialización y entrenamiento de MC, respectivamente.
 
 
 \newpage
@@ -154,8 +152,8 @@ la variación de sus resultados proviene de las partidas de evaluación.
 En promedio, MC con 1\,000\,000 de episodios obtuvo mayor recompensa que con
 100\,000 y se acercó al resultado de PD. Los valores negativos indican que,
 bajo esta evaluación y estas reglas, se observaron más derrotas que victorias.
-Las cajas muestran la mediana y el rango intercuartílico; cada punto corresponde
-a una evaluación o entrenamiento, según el gráfico.
+Los box plots muestran la mediana y el rango intercuartílico, en dodne cada punto corresponde
+a una evaluación o entrenamiento.
 
 \insertimage[\label{img:resumen-mc}]{../figuras/resumen_mc.png}{width=0.95\textwidth}{Comparación de las dos cantidades de episodios de Monte Carlo: recompensa media, coincidencia con PD y tiempo de entrenamiento.}
 
@@ -180,25 +178,19 @@ promedio de las 50 políticas.
 
 En la ejecución realizada, el cálculo de PD tomó 0,018 s y el entrenamiento
 de MC tomó en promedio 1,00 s con 100\,000 episodios y 10,69 s con
-1\,000\,000. Los tiempos dependen del equipo y de la carga del sistema; PD se
-midió una sola vez, por lo que no se dispone de su variabilidad.
-
+1\,000\,000. Los tiempos dependen del equipo y de la carga del sistema.
 
 \newpage
 \section{Discusión}
 
 Los resultados son coherentes con el papel de PD como referencia para el modelo
-conocido: su recompensa media fue mayor que la de ambas configuraciones de MC.
+conocido. Su recompensa media fue mayor que la de ambas configuraciones de MC.
 La configuración de un millón de episodios obtuvo en promedio mayor recompensa
-y coincidencia con PD que la de cien mil. Son estimaciones mediante simulación;
-sin un análisis de incertidumbre no se afirma significancia estadística.
+y coincidencia con PD que la de cien mil.
 
 Monte Carlo obtuvo políticas similares a la de PD en una parte importante del
 espacio de estados, pero la coincidencia de acciones no describe por sí sola
-la magnitud de la diferencia. Una discrepancia puede tener poco efecto si los
-valores de pedir y plantarse son cercanos, y el promedio sobre estados da el
-mismo peso a estados frecuentes y poco frecuentes. La pérdida de valor
-calculada con PD aporta una comparación adicional, aunque tampoco equivale
+la magnitud de la diferencia. La pérdida de valor calculada con PD aporta una comparación adicional, aunque tampoco equivale
 directamente a la diferencia total de recompensa entre políticas.
 
 El entrenamiento mantuvo un mínimo de exploración de 0,05 y la política
@@ -206,10 +198,9 @@ evaluada fue la versión sin exploración. Además, el algoritmo usa promedios
 de retornos obtenidos mientras la política de comportamiento cambia. La
 visita de todos los pares al menos una vez no garantiza convergencia ni
 precisión uniforme, en particular para pares poco frecuentes. Sería útil
-examinar las frecuencias de visita por estado-acción y el efecto de otras
-configuraciones de exploración.
+examinar el efecto de otras configuraciones de exploración.
 
-La comparación de tiempos también debe interpretarse con cautela: PD utiliza
+La comparación de tiempos también debe interpretarse con ojo. PD utiliza
 el modelo de probabilidades y MC obtiene experiencia mediante simulación.
 Sus costos medidos corresponden, por tanto, a tareas distintas y dependen de
 la implementación. El modelo de baraja infinita, la ausencia de otras
@@ -227,9 +218,10 @@ ambiente con las mismas semillas de evaluación.
 PD obtuvo una recompensa media de $-0{,}0469$, frente a $-0{,}0640$ de MC
 con 100\,000 episodios y $-0{,}0510$ con 1\,000\,000. La coincidencia media
 con PD aumentó de 86,60\% a 95,18\%. Estos resultados indican una mejora
-observada al aumentar los episodios, pero no demuestran convergencia a la
+observada al aumentar los episodios en MC, pero no demuestran convergencia a la
 política óptima. Como trabajo futuro se propone estudiar la cobertura de
-visitas y calcular intervalos de incertidumbre antes de generalizar.
+visitas, calcular intervalos de incertidumbre antes de generalizar y realizar más experimentos.
 
 \clearpage
+\nocite{python_docs,seaborn_docs,matplotlib_docs}
 \bibliography{library}

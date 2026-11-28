@@ -24,7 +24,7 @@
 \title[Aprendizaje Reforzado COM50100-1]{Blackjack RL}
 \subtitle{Comparación de implementación en Monte Carlo y Programación Dinámica}
 \author{Enzo Vásquez C.}
-\institute{Ingenieria Civil en Computación}
+\institute{Ingeniería Civil en Computación}
 \date{\today}
 
 \begin{document}
@@ -141,9 +141,7 @@ MC: 1\,000\,000 episodios & 42,97\% & 48,07\% & $-0{,}0510$ \\
 \begin{frame}{Discusión}
 \begin{itemize}
   \item PD conoce el modelo; MC aprende mediante simulaciones.
-  \item Visitar los 400 pares no garantiza igual precisión ni convergencia.
-  \item Los resultados dependen de semillas, reglas y episodios.
-  \item Sin intervalos de incertidumbre no se afirma significancia estadística.
+  \item Los resultados dependen de las \textit{seeds}, reglas y episodios.
 \end{itemize}
 \end{frame}
 
@@ -153,7 +151,6 @@ MC: 1\,000\,000 episodios & 42,97\% & 48,07\% & $-0{,}0510$ \\
 \begin{itemize}
   \item Más episodios mejoraron el rendimiento medio observado de MC.
   \item MC se acercó a PD sin conocer el modelo explícito.
-  \item Futuro: analizar visitas e incertidumbre.
 \end{itemize}
 \end{frame}
 

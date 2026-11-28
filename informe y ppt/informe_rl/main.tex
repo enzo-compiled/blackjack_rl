@@ -24,7 +24,7 @@
 \def\coursecode {COM50100-1}
 
 \def\universityname {Universidad de O'Higgins}
-\def\universityfaculty {Instituto de Ciencias de la Ingenieria}
+\def\universityfaculty {Instituto de Ciencias de la Ingeniería}
 \def\universitydepartment {Ingeniería Civil en Computación}
 \def\universitydepartmentimage {img/uoh}
 \def\universitydepartmentimagecfg {height=1.27cm}
@@ -62,7 +62,20 @@
 
 % RESUMEN O ABSTRACT
 \begin{abstractd}
-	Estoy pensando
+	En este proyecto se implementó un agente para jugar Blackjack y se
+	compararon dos métodos para obtener su estrategia: programación dinámica
+	mediante iteración de valores y Monte Carlo de primera visita con
+	exploración $\epsilon$-greedy. El problema se modeló como un proceso de
+	decisión de Markov episódico con baraja infinita, en el que el agente
+	decide entre pedir una carta o plantarse. Se realizaron 50 entrenamientos
+	independientes de Monte Carlo para cada configuración de 100\,000 y
+	1\,000\,000 de episodios, y se evaluaron las políticas en 10\,000
+	partidas por repetición. La recompensa media fue $-0{,}0469$ para
+	programación dinámica, $-0{,}0640$ para Monte Carlo con 100\,000 episodios
+	y $-0{,}0510$ con 1\,000\,000.
+	En este experimento, aumentar los episodios mejoró el rendimiento medio
+	observado y acercó la política de Monte Carlo a la referencia de
+	programación dinámica, sin demostrar convergencia a la política óptima.
 \end{abstractd}
 
 % TABLA DE CONTENIDOS - ÍNDICE
