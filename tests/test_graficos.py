@@ -1,3 +1,4 @@
+import json
 import os
 import subprocess
 import sys
@@ -12,9 +13,13 @@ import matplotlib.pyplot as plt
 
 from blackjack.graficos import (
     graficar_politicas,
+    graficar_politicas_comparadas,
     graficar_resumen,
+    graficar_resumen_mc,
+    graficar_resumen_pd,
     guardar_figura,
 )
+from comparar_episodios import evaluar_pd
 from blackjack.mc import PLANTARSE
 from blackjack.pd import BlackjackDP
 
@@ -80,6 +85,69 @@ class TestGraficos(unittest.TestCase):
             guardar_figura(figura, ruta)
             self.assertEqual(ruta.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(plt.get_fignums(), [])
+
+    def test_politicas_comparadas_muestran_tres_politicas_y_dos_tipos_de_as(self):
+        politica_mc = self.politica.copy()
+        politica_mc[(12, 2, False)] = PLANTARSE
+        figura = graficar_politicas_comparadas(
+            self.politica, {100000: politica_mc, 1000000: self.politica}, 50
+        )
+        self.assertEqual(len(figura.axes), 6)
+        self.assertTrue(all(len(eje.texts) == 100 for eje in figura.axes))
+        self.assertEqual(figura.axes[1].texts[0].get_text(), "S")
+        self.assertIn("50", figura._suptitle.get_text())
+
+    def test_resumenes_muestran_resultados_por_metodo(self):
+        resultados = [
+            {"episodios": episodios, "evaluacion": self.resultados["MC"],
+             "comparacion": {"porcentaje_coincidencia": 60},
+             "tiempo_segundos": 1.0}
+            for episodios in (100000, 1000000)
+        ]
+        figura_mc = graficar_resumen_mc(resultados)
+        figura_pd = graficar_resumen_pd([self.resultados["PD"]], 0.25)
+        self.assertEqual(len(figura_mc.axes), 3)
+        self.assertEqual(len(figura_pd.axes), 2)
+        self.assertIn("una política", figura_pd._suptitle.get_text())
+
+    def test_evaluacion_pd_rechaza_semillas_desiguales(self):
+        resultados = [
+            {"episodios": 10, "repeticion": 1, "semilla_evaluacion": 5,
+             "evaluacion": {"partidas": 10}},
+            {"episodios": 20, "repeticion": 1, "semilla_evaluacion": 6,
+             "evaluacion": {"partidas": 10}},
+        ]
+        with self.assertRaises(ValueError):
+            evaluar_pd(resultados, self.politica)
+
+    def test_cli_comparacion_reutiliza_resultados_y_solo_genera_ultimo_mapa(self):
+        with tempfile.TemporaryDirectory() as directorio:
+            primera = Path(directorio) / "primera"
+            segunda = Path(directorio) / "segunda"
+            comando = [
+                sys.executable, "comparar_episodios.py",
+                "--episodios", "20", "30", "--partidas", "10",
+                "--repeticiones", "2", "--salida", str(primera),
+            ]
+            subprocess.run(comando, capture_output=True, text=True, check=True)
+            subprocess.run(
+                [sys.executable, "comparar_episodios.py", "--datos",
+                 str(primera / "resultados.json"), "--salida", str(segunda)],
+                capture_output=True, text=True, check=True,
+            )
+            for salida in (primera, segunda):
+                self.assertEqual(
+                    {ruta.name for ruta in salida.iterdir()},
+                    {"politicas_comparadas.png", "resumen_mc.png",
+                     "resumen_pd.png", "resultados.json"},
+                )
+                for ruta in salida.glob("*.png"):
+                    self.assertEqual(ruta.read_bytes()[:8], b"\x89PNG\r\n\x1a\n")
+            datos = json.loads((primera / "resultados.json").read_text())
+            recuperados = json.loads((segunda / "resultados.json").read_text())
+            self.assertEqual(len(datos["resultados"]), 4)
+            self.assertEqual(len(datos["evaluaciones_pd"]), 2)
+            self.assertEqual(datos, recuperados)
 
     def test_cli_con_graficos(self):
         entorno = os.environ.copy()

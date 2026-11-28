@@ -106,6 +106,33 @@ epsilon disminuye desde `1.0` hasta un mínimo de `0.05`; la evaluación utiliza
 la política resultante sin exploración ni actualización de valores. Si dos
 acciones tienen el mismo valor, se elige plantarse.
 
+### Comparar cantidades de episodios
+
+Para repetir el experimento del informe con 50 entrenamientos independientes
+de MC por configuración y 10.000 partidas de evaluación por política:
+
+```bash
+python comparar_episodios.py --episodios 100000 1000000 --repeticiones 50 --partidas 10000 --semilla 42
+```
+
+Los resultados se guardan en `graficos/comparacion_episodios/`: una figura de
+las políticas de la última repetición, un resumen de MC, un resumen de PD y
+un archivo `resultados.json` con los datos. El comando sobrescribe esos cuatro
+archivos si ya existen; usa `--salida otra_carpeta` para conservarlos.
+
+Para regenerar las figuras del informe con los datos guardados, sin repetir
+todos los entrenamientos:
+
+```bash
+python comparar_episodios.py --datos "informe y ppt/figuras/resultados.json" --salida graficos/figuras_informe
+```
+
+Esta opción vuelve a entrenar la última repetición de cada configuración para
+reconstruir y verificar sus políticas; los tiempos del resumen siguen siendo
+los medidos en el experimento original. PD se calcula una sola vez: aumentar
+los episodios de MC no cambia su política. Sus evaluaciones pueden variar por
+las partidas aleatorias.
+
 ## Interpretar los resultados
 
 El programa muestra, para cada política:

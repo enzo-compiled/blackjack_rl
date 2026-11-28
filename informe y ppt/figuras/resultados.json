@@ -1,0 +1,2857 @@
+{
+  "tiempo_pd": 0.01804449800056318,
+  "resultados": [
+    {
+      "episodios": 100000,
+      "repeticion": 1,
+      "semilla_entrenamiento": 42,
+      "semilla_evaluacion": 92,
+      "tiempo_segundos": 0.549524578999808,
+      "evaluacion": {
+        "victorias": 4292,
+        "empates": 797,
+        "derrotas": 4911,
+        "partidas": 10000,
+        "recompensa_media": -0.0619
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 174,
+        "porcentaje_coincidencia": 87.0,
+        "perdida_media_valor": 0.01623829920682449
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 2,
+      "semilla_entrenamiento": 43,
+      "semilla_evaluacion": 93,
+      "tiempo_segundos": 0.6089343519997783,
+      "evaluacion": {
+        "victorias": 4291,
+        "empates": 778,
+        "derrotas": 4931,
+        "partidas": 10000,
+        "recompensa_media": -0.064
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 174,
+        "porcentaje_coincidencia": 87.0,
+        "perdida_media_valor": 0.02626709101408276
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 3,
+      "semilla_entrenamiento": 44,
+      "semilla_evaluacion": 94,
+      "tiempo_segundos": 0.6912783240004501,
+      "evaluacion": {
+        "victorias": 4307,
+        "empates": 812,
+        "derrotas": 4881,
+        "partidas": 10000,
+        "recompensa_media": -0.0574
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 172,
+        "porcentaje_coincidencia": 86.0,
+        "perdida_media_valor": 0.026657209002445947
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 4,
+      "semilla_entrenamiento": 45,
+      "semilla_evaluacion": 95,
+      "tiempo_segundos": 1.0605658479998965,
+      "evaluacion": {
+        "victorias": 4260,
+        "empates": 871,
+        "derrotas": 4869,
+        "partidas": 10000,
+        "recompensa_media": -0.0609
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 181,
+        "porcentaje_coincidencia": 90.5,
+        "perdida_media_valor": 0.015893706492546126
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 5,
+      "semilla_entrenamiento": 46,
+      "semilla_evaluacion": 96,
+      "tiempo_segundos": 1.0674313670006086,
+      "evaluacion": {
+        "victorias": 4239,
+        "empates": 905,
+        "derrotas": 4856,
+        "partidas": 10000,
+        "recompensa_media": -0.0617
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 174,
+        "porcentaje_coincidencia": 87.0,
+        "perdida_media_valor": 0.018404102303303103
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 6,
+      "semilla_entrenamiento": 47,
+      "semilla_evaluacion": 97,
+      "tiempo_segundos": 1.0380297159999827,
+      "evaluacion": {
+        "victorias": 4344,
+        "empates": 837,
+        "derrotas": 4819,
+        "partidas": 10000,
+        "recompensa_media": -0.0475
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.02492354383565754
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 7,
+      "semilla_entrenamiento": 48,
+      "semilla_evaluacion": 98,
+      "tiempo_segundos": 1.0240753719999702,
+      "evaluacion": {
+        "victorias": 4241,
+        "empates": 859,
+        "derrotas": 4900,
+        "partidas": 10000,
+        "recompensa_media": -0.0659
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 177,
+        "porcentaje_coincidencia": 88.5,
+        "perdida_media_valor": 0.01577718027388986
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 8,
+      "semilla_entrenamiento": 49,
+      "semilla_evaluacion": 99,
+      "tiempo_segundos": 1.0450377919996754,
+      "evaluacion": {
+        "victorias": 4235,
+        "empates": 876,
+        "derrotas": 4889,
+        "partidas": 10000,
+        "recompensa_media": -0.0654
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 179,
+        "porcentaje_coincidencia": 89.5,
+        "perdida_media_valor": 0.020584250794858962
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 1
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 9,
+      "semilla_entrenamiento": 50,
+      "semilla_evaluacion": 100,
+      "tiempo_segundos": 1.015782907999892,
+      "evaluacion": {
+        "victorias": 4239,
+        "empates": 780,
+        "derrotas": 4981,
+        "partidas": 10000,
+        "recompensa_media": -0.0742
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 166,
+        "porcentaje_coincidencia": 83.0,
+        "perdida_media_valor": 0.03878180239899498
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 10,
+      "semilla_entrenamiento": 51,
+      "semilla_evaluacion": 101,
+      "tiempo_segundos": 1.0100698360001843,
+      "evaluacion": {
+        "victorias": 4359,
+        "empates": 802,
+        "derrotas": 4839,
+        "partidas": 10000,
+        "recompensa_media": -0.048
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 171,
+        "porcentaje_coincidencia": 85.5,
+        "perdida_media_valor": 0.024828013180197676
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 11,
+      "semilla_entrenamiento": 52,
+      "semilla_evaluacion": 102,
+      "tiempo_segundos": 1.0276359900008174,
+      "evaluacion": {
+        "victorias": 4240,
+        "empates": 844,
+        "derrotas": 4916,
+        "partidas": 10000,
+        "recompensa_media": -0.0676
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.02544687130362218
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 12,
+      "semilla_entrenamiento": 53,
+      "semilla_evaluacion": 103,
+      "tiempo_segundos": 1.019325360000039,
+      "evaluacion": {
+        "victorias": 4235,
+        "empates": 841,
+        "derrotas": 4924,
+        "partidas": 10000,
+        "recompensa_media": -0.0689
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.03147414119313819
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 13,
+      "semilla_entrenamiento": 54,
+      "semilla_evaluacion": 104,
+      "tiempo_segundos": 1.0002142100001947,
+      "evaluacion": {
+        "victorias": 4250,
+        "empates": 827,
+        "derrotas": 4923,
+        "partidas": 10000,
+        "recompensa_media": -0.0673
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 171,
+        "porcentaje_coincidencia": 85.5,
+        "perdida_media_valor": 0.026647745650126904
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 14,
+      "semilla_entrenamiento": 55,
+      "semilla_evaluacion": 105,
+      "tiempo_segundos": 1.0233215059997747,
+      "evaluacion": {
+        "victorias": 4315,
+        "empates": 821,
+        "derrotas": 4864,
+        "partidas": 10000,
+        "recompensa_media": -0.0549
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.020576976863625394
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 15,
+      "semilla_entrenamiento": 56,
+      "semilla_evaluacion": 106,
+      "tiempo_segundos": 0.9879866999999649,
+      "evaluacion": {
+        "victorias": 4175,
+        "empates": 820,
+        "derrotas": 5005,
+        "partidas": 10000,
+        "recompensa_media": -0.083
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 170,
+        "porcentaje_coincidencia": 85.0,
+        "perdida_media_valor": 0.02730195192283746
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 16,
+      "semilla_entrenamiento": 57,
+      "semilla_evaluacion": 107,
+      "tiempo_segundos": 1.0218704310000248,
+      "evaluacion": {
+        "victorias": 4262,
+        "empates": 869,
+        "derrotas": 4869,
+        "partidas": 10000,
+        "recompensa_media": -0.0607
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.026805942164942528
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 17,
+      "semilla_entrenamiento": 58,
+      "semilla_evaluacion": 108,
+      "tiempo_segundos": 1.0165155690001484,
+      "evaluacion": {
+        "victorias": 4284,
+        "empates": 890,
+        "derrotas": 4826,
+        "partidas": 10000,
+        "recompensa_media": -0.0542
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 175,
+        "porcentaje_coincidencia": 87.5,
+        "perdida_media_valor": 0.025507823708614458
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 18,
+      "semilla_entrenamiento": 59,
+      "semilla_evaluacion": 109,
+      "tiempo_segundos": 1.0154746360003628,
+      "evaluacion": {
+        "victorias": 4157,
+        "empates": 807,
+        "derrotas": 5036,
+        "partidas": 10000,
+        "recompensa_media": -0.0879
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 171,
+        "porcentaje_coincidencia": 85.5,
+        "perdida_media_valor": 0.025687922248485574
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 19,
+      "semilla_entrenamiento": 60,
+      "semilla_evaluacion": 110,
+      "tiempo_segundos": 1.0699746529999175,
+      "evaluacion": {
+        "victorias": 4366,
+        "empates": 779,
+        "derrotas": 4855,
+        "partidas": 10000,
+        "recompensa_media": -0.0489
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.02299926217750662
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 20,
+      "semilla_entrenamiento": 61,
+      "semilla_evaluacion": 111,
+      "tiempo_segundos": 1.0846649770001022,
+      "evaluacion": {
+        "victorias": 4174,
+        "empates": 833,
+        "derrotas": 4993,
+        "partidas": 10000,
+        "recompensa_media": -0.0819
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 170,
+        "porcentaje_coincidencia": 85.0,
+        "perdida_media_valor": 0.02745047925950417
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 21,
+      "semilla_entrenamiento": 62,
+      "semilla_evaluacion": 112,
+      "tiempo_segundos": 1.004699396000433,
+      "evaluacion": {
+        "victorias": 4275,
+        "empates": 802,
+        "derrotas": 4923,
+        "partidas": 10000,
+        "recompensa_media": -0.0648
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 181,
+        "porcentaje_coincidencia": 90.5,
+        "perdida_media_valor": 0.01597856653214372
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 22,
+      "semilla_entrenamiento": 63,
+      "semilla_evaluacion": 113,
+      "tiempo_segundos": 1.024096985000142,
+      "evaluacion": {
+        "victorias": 4324,
+        "empates": 788,
+        "derrotas": 4888,
+        "partidas": 10000,
+        "recompensa_media": -0.0564
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 168,
+        "porcentaje_coincidencia": 84.0,
+        "perdida_media_valor": 0.02849219335169624
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 23,
+      "semilla_entrenamiento": 64,
+      "semilla_evaluacion": 114,
+      "tiempo_segundos": 0.9961499759992876,
+      "evaluacion": {
+        "victorias": 4265,
+        "empates": 851,
+        "derrotas": 4884,
+        "partidas": 10000,
+        "recompensa_media": -0.0619
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 162,
+        "porcentaje_coincidencia": 81.0,
+        "perdida_media_valor": 0.0387501619500934
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 24,
+      "semilla_entrenamiento": 65,
+      "semilla_evaluacion": 115,
+      "tiempo_segundos": 0.9971888700001728,
+      "evaluacion": {
+        "victorias": 4306,
+        "empates": 800,
+        "derrotas": 4894,
+        "partidas": 10000,
+        "recompensa_media": -0.0588
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.027830972601815537
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 25,
+      "semilla_entrenamiento": 66,
+      "semilla_evaluacion": 116,
+      "tiempo_segundos": 1.013899049000429,
+      "evaluacion": {
+        "victorias": 4225,
+        "empates": 855,
+        "derrotas": 4920,
+        "partidas": 10000,
+        "recompensa_media": -0.0695
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 174,
+        "porcentaje_coincidencia": 87.0,
+        "perdida_media_valor": 0.026745374556588687
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 26,
+      "semilla_entrenamiento": 67,
+      "semilla_evaluacion": 117,
+      "tiempo_segundos": 1.0049848630005727,
+      "evaluacion": {
+        "victorias": 4273,
+        "empates": 819,
+        "derrotas": 4908,
+        "partidas": 10000,
+        "recompensa_media": -0.0635
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 169,
+        "porcentaje_coincidencia": 84.5,
+        "perdida_media_valor": 0.02857134360140813
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 27,
+      "semilla_entrenamiento": 68,
+      "semilla_evaluacion": 118,
+      "tiempo_segundos": 1.005867830999705,
+      "evaluacion": {
+        "victorias": 4268,
+        "empates": 885,
+        "derrotas": 4847,
+        "partidas": 10000,
+        "recompensa_media": -0.0579
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 172,
+        "porcentaje_coincidencia": 86.0,
+        "perdida_media_valor": 0.02051796521452062
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 28,
+      "semilla_entrenamiento": 69,
+      "semilla_evaluacion": 119,
+      "tiempo_segundos": 1.013461491000271,
+      "evaluacion": {
+        "victorias": 4227,
+        "empates": 830,
+        "derrotas": 4943,
+        "partidas": 10000,
+        "recompensa_media": -0.0716
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.023010190444424858
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 29,
+      "semilla_entrenamiento": 70,
+      "semilla_evaluacion": 120,
+      "tiempo_segundos": 0.9990905260001455,
+      "evaluacion": {
+        "victorias": 4248,
+        "empates": 800,
+        "derrotas": 4952,
+        "partidas": 10000,
+        "recompensa_media": -0.0704
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 170,
+        "porcentaje_coincidencia": 85.0,
+        "perdida_media_valor": 0.023006641678420786
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 30,
+      "semilla_entrenamiento": 71,
+      "semilla_evaluacion": 121,
+      "tiempo_segundos": 1.008223834999626,
+      "evaluacion": {
+        "victorias": 4299,
+        "empates": 814,
+        "derrotas": 4887,
+        "partidas": 10000,
+        "recompensa_media": -0.0588
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 167,
+        "porcentaje_coincidencia": 83.5,
+        "perdida_media_valor": 0.027939296232862617
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 31,
+      "semilla_entrenamiento": 72,
+      "semilla_evaluacion": 122,
+      "tiempo_segundos": 1.2411200810001901,
+      "evaluacion": {
+        "victorias": 4265,
+        "empates": 773,
+        "derrotas": 4962,
+        "partidas": 10000,
+        "recompensa_media": -0.0697
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 171,
+        "porcentaje_coincidencia": 85.5,
+        "perdida_media_valor": 0.03143371318075036
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 1
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 32,
+      "semilla_entrenamiento": 73,
+      "semilla_evaluacion": 123,
+      "tiempo_segundos": 0.9919268189996728,
+      "evaluacion": {
+        "victorias": 4253,
+        "empates": 859,
+        "derrotas": 4888,
+        "partidas": 10000,
+        "recompensa_media": -0.0635
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 174,
+        "porcentaje_coincidencia": 87.0,
+        "perdida_media_valor": 0.02075526453591846
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 33,
+      "semilla_entrenamiento": 74,
+      "semilla_evaluacion": 124,
+      "tiempo_segundos": 1.0048378669998783,
+      "evaluacion": {
+        "victorias": 4287,
+        "empates": 877,
+        "derrotas": 4836,
+        "partidas": 10000,
+        "recompensa_media": -0.0549
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 177,
+        "porcentaje_coincidencia": 88.5,
+        "perdida_media_valor": 0.020499903421941773
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 34,
+      "semilla_entrenamiento": 75,
+      "semilla_evaluacion": 125,
+      "tiempo_segundos": 1.0032982989996526,
+      "evaluacion": {
+        "victorias": 4339,
+        "empates": 802,
+        "derrotas": 4859,
+        "partidas": 10000,
+        "recompensa_media": -0.052
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 175,
+        "porcentaje_coincidencia": 87.5,
+        "perdida_media_valor": 0.026086032958221667
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 35,
+      "semilla_entrenamiento": 76,
+      "semilla_evaluacion": 126,
+      "tiempo_segundos": 0.9979668539999693,
+      "evaluacion": {
+        "victorias": 4227,
+        "empates": 787,
+        "derrotas": 4986,
+        "partidas": 10000,
+        "recompensa_media": -0.0759
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 167,
+        "porcentaje_coincidencia": 83.5,
+        "perdida_media_valor": 0.029648913626041332
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 36,
+      "semilla_entrenamiento": 77,
+      "semilla_evaluacion": 127,
+      "tiempo_segundos": 1.0081516110003577,
+      "evaluacion": {
+        "victorias": 4278,
+        "empates": 863,
+        "derrotas": 4859,
+        "partidas": 10000,
+        "recompensa_media": -0.0581
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 172,
+        "porcentaje_coincidencia": 86.0,
+        "perdida_media_valor": 0.026078958309075157
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 37,
+      "semilla_entrenamiento": 78,
+      "semilla_evaluacion": 128,
+      "tiempo_segundos": 0.9979427190000933,
+      "evaluacion": {
+        "victorias": 4252,
+        "empates": 840,
+        "derrotas": 4908,
+        "partidas": 10000,
+        "recompensa_media": -0.0656
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 173,
+        "porcentaje_coincidencia": 86.5,
+        "perdida_media_valor": 0.023900471879066534
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 38,
+      "semilla_entrenamiento": 79,
+      "semilla_evaluacion": 129,
+      "tiempo_segundos": 0.9860968040002263,
+      "evaluacion": {
+        "victorias": 4244,
+        "empates": 817,
+        "derrotas": 4939,
+        "partidas": 10000,
+        "recompensa_media": -0.0695
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 163,
+        "porcentaje_coincidencia": 81.5,
+        "perdida_media_valor": 0.033184654057770505
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 39,
+      "semilla_entrenamiento": 80,
+      "semilla_evaluacion": 130,
+      "tiempo_segundos": 1.0582322049995128,
+      "evaluacion": {
+        "victorias": 4244,
+        "empates": 849,
+        "derrotas": 4907,
+        "partidas": 10000,
+        "recompensa_media": -0.0663
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 172,
+        "porcentaje_coincidencia": 86.0,
+        "perdida_media_valor": 0.02443419705315342
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 40,
+      "semilla_entrenamiento": 81,
+      "semilla_evaluacion": 131,
+      "tiempo_segundos": 1.0307138440002745,
+      "evaluacion": {
+        "victorias": 4200,
+        "empates": 876,
+        "derrotas": 4924,
+        "partidas": 10000,
+        "recompensa_media": -0.0724
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 179,
+        "porcentaje_coincidencia": 89.5,
+        "perdida_media_valor": 0.016790651591844116
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 41,
+      "semilla_entrenamiento": 82,
+      "semilla_evaluacion": 132,
+      "tiempo_segundos": 1.0058395160003784,
+      "evaluacion": {
+        "victorias": 4237,
+        "empates": 880,
+        "derrotas": 4883,
+        "partidas": 10000,
+        "recompensa_media": -0.0646
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 176,
+        "porcentaje_coincidencia": 88.0,
+        "perdida_media_valor": 0.0200065836915342
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 42,
+      "semilla_entrenamiento": 83,
+      "semilla_evaluacion": 133,
+      "tiempo_segundos": 0.9968992140002229,
+      "evaluacion": {
+        "victorias": 4243,
+        "empates": 845,
+        "derrotas": 4912,
+        "partidas": 10000,
+        "recompensa_media": -0.0669
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 175,
+        "porcentaje_coincidencia": 87.5,
+        "perdida_media_valor": 0.01984585565913985
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 43,
+      "semilla_entrenamiento": 84,
+      "semilla_evaluacion": 134,
+      "tiempo_segundos": 1.0096194560001095,
+      "evaluacion": {
+        "victorias": 4279,
+        "empates": 847,
+        "derrotas": 4874,
+        "partidas": 10000,
+        "recompensa_media": -0.0595
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 180,
+        "porcentaje_coincidencia": 90.0,
+        "perdida_media_valor": 0.011368724939156121
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 44,
+      "semilla_entrenamiento": 85,
+      "semilla_evaluacion": 135,
+      "tiempo_segundos": 1.0017124739997598,
+      "evaluacion": {
+        "victorias": 4242,
+        "empates": 799,
+        "derrotas": 4959,
+        "partidas": 10000,
+        "recompensa_media": -0.0717
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 177,
+        "porcentaje_coincidencia": 88.5,
+        "perdida_media_valor": 0.018032353210569053
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 45,
+      "semilla_entrenamiento": 86,
+      "semilla_evaluacion": 136,
+      "tiempo_segundos": 1.0083309680003367,
+      "evaluacion": {
+        "victorias": 4184,
+        "empates": 838,
+        "derrotas": 4978,
+        "partidas": 10000,
+        "recompensa_media": -0.0794
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 178,
+        "porcentaje_coincidencia": 89.0,
+        "perdida_media_valor": 0.020119688374316075
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 46,
+      "semilla_entrenamiento": 87,
+      "semilla_evaluacion": 137,
+      "tiempo_segundos": 1.025194429000294,
+      "evaluacion": {
+        "victorias": 4249,
+        "empates": 828,
+        "derrotas": 4923,
+        "partidas": 10000,
+        "recompensa_media": -0.0674
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 176,
+        "porcentaje_coincidencia": 88.0,
+        "perdida_media_valor": 0.024061672283912917
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 47,
+      "semilla_entrenamiento": 88,
+      "semilla_evaluacion": 138,
+      "tiempo_segundos": 0.9835959490001187,
+      "evaluacion": {
+        "victorias": 4340,
+        "empates": 812,
+        "derrotas": 4848,
+        "partidas": 10000,
+        "recompensa_media": -0.0508
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 172,
+        "porcentaje_coincidencia": 86.0,
+        "perdida_media_valor": 0.02039180353279727
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 48,
+      "semilla_entrenamiento": 89,
+      "semilla_evaluacion": 139,
+      "tiempo_segundos": 1.0157755970003564,
+      "evaluacion": {
+        "victorias": 4332,
+        "empates": 792,
+        "derrotas": 4876,
+        "partidas": 10000,
+        "recompensa_media": -0.0544
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 176,
+        "porcentaje_coincidencia": 88.0,
+        "perdida_media_valor": 0.019104802262129735
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 49,
+      "semilla_entrenamiento": 90,
+      "semilla_evaluacion": 140,
+      "tiempo_segundos": 1.0312574240006143,
+      "evaluacion": {
+        "victorias": 4220,
+        "empates": 876,
+        "derrotas": 4904,
+        "partidas": 10000,
+        "recompensa_media": -0.0684
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 179,
+        "porcentaje_coincidencia": 89.5,
+        "perdida_media_valor": 0.019492747172218505
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 100000,
+      "repeticion": 50,
+      "semilla_entrenamiento": 91,
+      "semilla_evaluacion": 141,
+      "tiempo_segundos": 1.0363320520000343,
+      "evaluacion": {
+        "victorias": 4314,
+        "empates": 861,
+        "derrotas": 4825,
+        "partidas": 10000,
+        "recompensa_media": -0.0511
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 176,
+        "porcentaje_coincidencia": 88.0,
+        "perdida_media_valor": 0.016649144682725825
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 1,
+      "semilla_entrenamiento": 42,
+      "semilla_evaluacion": 92,
+      "tiempo_segundos": 10.592046939000284,
+      "evaluacion": {
+        "victorias": 4365,
+        "empates": 861,
+        "derrotas": 4774,
+        "partidas": 10000,
+        "recompensa_media": -0.0409
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 189,
+        "porcentaje_coincidencia": 94.5,
+        "perdida_media_valor": 0.0036358104455980022
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 2,
+      "semilla_entrenamiento": 43,
+      "semilla_evaluacion": 93,
+      "tiempo_segundos": 10.611070298999948,
+      "evaluacion": {
+        "victorias": 4342,
+        "empates": 858,
+        "derrotas": 4800,
+        "partidas": 10000,
+        "recompensa_media": -0.0458
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.004974218978046568
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 3,
+      "semilla_entrenamiento": 44,
+      "semilla_evaluacion": 94,
+      "tiempo_segundos": 10.506776541000363,
+      "evaluacion": {
+        "victorias": 4280,
+        "empates": 851,
+        "derrotas": 4869,
+        "partidas": 10000,
+        "recompensa_media": -0.0589
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.00536315015653827
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 4,
+      "semilla_entrenamiento": 45,
+      "semilla_evaluacion": 95,
+      "tiempo_segundos": 10.568981960999736,
+      "evaluacion": {
+        "victorias": 4396,
+        "empates": 874,
+        "derrotas": 4730,
+        "partidas": 10000,
+        "recompensa_media": -0.0334
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.003941139909701373
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 5,
+      "semilla_entrenamiento": 46,
+      "semilla_evaluacion": 96,
+      "tiempo_segundos": 10.460830266999437,
+      "evaluacion": {
+        "victorias": 4263,
+        "empates": 896,
+        "derrotas": 4841,
+        "partidas": 10000,
+        "recompensa_media": -0.0578
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0021988722966235353
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 6,
+      "semilla_entrenamiento": 47,
+      "semilla_evaluacion": 97,
+      "tiempo_segundos": 10.439927438000268,
+      "evaluacion": {
+        "victorias": 4351,
+        "empates": 854,
+        "derrotas": 4795,
+        "partidas": 10000,
+        "recompensa_media": -0.0444
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 187,
+        "porcentaje_coincidencia": 93.5,
+        "perdida_media_valor": 0.007986942235889683
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 7,
+      "semilla_entrenamiento": 48,
+      "semilla_evaluacion": 98,
+      "tiempo_segundos": 10.665972904999762,
+      "evaluacion": {
+        "victorias": 4334,
+        "empates": 938,
+        "derrotas": 4728,
+        "partidas": 10000,
+        "recompensa_media": -0.0394
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0018597807238114547
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 8,
+      "semilla_entrenamiento": 49,
+      "semilla_evaluacion": 99,
+      "tiempo_segundos": 11.197054833000038,
+      "evaluacion": {
+        "victorias": 4324,
+        "empates": 907,
+        "derrotas": 4769,
+        "partidas": 10000,
+        "recompensa_media": -0.0445
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.004872995006950918
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 9,
+      "semilla_entrenamiento": 50,
+      "semilla_evaluacion": 100,
+      "tiempo_segundos": 11.080033803999868,
+      "evaluacion": {
+        "victorias": 4366,
+        "empates": 839,
+        "derrotas": 4795,
+        "partidas": 10000,
+        "recompensa_media": -0.0429
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.006282972969264282
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 10,
+      "semilla_entrenamiento": 51,
+      "semilla_evaluacion": 101,
+      "tiempo_segundos": 10.73537278799995,
+      "evaluacion": {
+        "victorias": 4369,
+        "empates": 864,
+        "derrotas": 4767,
+        "partidas": 10000,
+        "recompensa_media": -0.0398
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 185,
+        "porcentaje_coincidencia": 92.5,
+        "perdida_media_valor": 0.011554332734571451
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 11,
+      "semilla_entrenamiento": 52,
+      "semilla_evaluacion": 102,
+      "tiempo_segundos": 10.37972486200033,
+      "evaluacion": {
+        "victorias": 4290,
+        "empates": 936,
+        "derrotas": 4774,
+        "partidas": 10000,
+        "recompensa_media": -0.0484
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0034507265315207526
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 12,
+      "semilla_entrenamiento": 53,
+      "semilla_evaluacion": 103,
+      "tiempo_segundos": 10.735067743999934,
+      "evaluacion": {
+        "victorias": 4350,
+        "empates": 908,
+        "derrotas": 4742,
+        "partidas": 10000,
+        "recompensa_media": -0.0392
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0026328201309563926
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 13,
+      "semilla_entrenamiento": 54,
+      "semilla_evaluacion": 104,
+      "tiempo_segundos": 10.553605654999956,
+      "evaluacion": {
+        "victorias": 4240,
+        "empates": 938,
+        "derrotas": 4822,
+        "partidas": 10000,
+        "recompensa_media": -0.0582
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 188,
+        "porcentaje_coincidencia": 94.0,
+        "perdida_media_valor": 0.009416939741493026
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 14,
+      "semilla_entrenamiento": 55,
+      "semilla_evaluacion": 105,
+      "tiempo_segundos": 10.519627163000223,
+      "evaluacion": {
+        "victorias": 4306,
+        "empates": 892,
+        "derrotas": 4802,
+        "partidas": 10000,
+        "recompensa_media": -0.0496
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 185,
+        "porcentaje_coincidencia": 92.5,
+        "perdida_media_valor": 0.007839988269191325
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 15,
+      "semilla_entrenamiento": 56,
+      "semilla_evaluacion": 106,
+      "tiempo_segundos": 10.548338349000005,
+      "evaluacion": {
+        "victorias": 4298,
+        "empates": 907,
+        "derrotas": 4795,
+        "partidas": 10000,
+        "recompensa_media": -0.0497
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0033080565505382575
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 16,
+      "semilla_entrenamiento": 57,
+      "semilla_evaluacion": 107,
+      "tiempo_segundos": 10.521262653999656,
+      "evaluacion": {
+        "victorias": 4305,
+        "empates": 919,
+        "derrotas": 4776,
+        "partidas": 10000,
+        "recompensa_media": -0.0471
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 191,
+        "porcentaje_coincidencia": 95.5,
+        "perdida_media_valor": 0.0042964962215727084
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 17,
+      "semilla_entrenamiento": 58,
+      "semilla_evaluacion": 108,
+      "tiempo_segundos": 10.816992842000218,
+      "evaluacion": {
+        "victorias": 4253,
+        "empates": 920,
+        "derrotas": 4827,
+        "partidas": 10000,
+        "recompensa_media": -0.0574
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0019469723485289235
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 18,
+      "semilla_entrenamiento": 59,
+      "semilla_evaluacion": 109,
+      "tiempo_segundos": 10.577182502000142,
+      "evaluacion": {
+        "victorias": 4323,
+        "empates": 901,
+        "derrotas": 4776,
+        "partidas": 10000,
+        "recompensa_media": -0.0453
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 191,
+        "porcentaje_coincidencia": 95.5,
+        "perdida_media_valor": 0.003872635502506434
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 19,
+      "semilla_entrenamiento": 60,
+      "semilla_evaluacion": 110,
+      "tiempo_segundos": 10.409722767000858,
+      "evaluacion": {
+        "victorias": 4316,
+        "empates": 892,
+        "derrotas": 4792,
+        "partidas": 10000,
+        "recompensa_media": -0.0476
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0018281334493393598
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 20,
+      "semilla_entrenamiento": 61,
+      "semilla_evaluacion": 111,
+      "tiempo_segundos": 10.620654983999884,
+      "evaluacion": {
+        "victorias": 4175,
+        "empates": 937,
+        "derrotas": 4888,
+        "partidas": 10000,
+        "recompensa_media": -0.0713
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.002879444307387146
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 21,
+      "semilla_entrenamiento": 62,
+      "semilla_evaluacion": 112,
+      "tiempo_segundos": 10.47618538200004,
+      "evaluacion": {
+        "victorias": 4293,
+        "empates": 862,
+        "derrotas": 4845,
+        "partidas": 10000,
+        "recompensa_media": -0.0552
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 194,
+        "porcentaje_coincidencia": 97.0,
+        "perdida_media_valor": 0.0015752865380121318
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 22,
+      "semilla_entrenamiento": 63,
+      "semilla_evaluacion": 113,
+      "tiempo_segundos": 10.781362953999633,
+      "evaluacion": {
+        "victorias": 4262,
+        "empates": 905,
+        "derrotas": 4833,
+        "partidas": 10000,
+        "recompensa_media": -0.0571
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.007316607914953983
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 23,
+      "semilla_entrenamiento": 64,
+      "semilla_evaluacion": 114,
+      "tiempo_segundos": 10.518682629000068,
+      "evaluacion": {
+        "victorias": 4295,
+        "empates": 902,
+        "derrotas": 4803,
+        "partidas": 10000,
+        "recompensa_media": -0.0508
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 185,
+        "porcentaje_coincidencia": 92.5,
+        "perdida_media_valor": 0.005216591702079315
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 24,
+      "semilla_entrenamiento": 65,
+      "semilla_evaluacion": 115,
+      "tiempo_segundos": 10.481090173000666,
+      "evaluacion": {
+        "victorias": 4279,
+        "empates": 913,
+        "derrotas": 4808,
+        "partidas": 10000,
+        "recompensa_media": -0.0529
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 191,
+        "porcentaje_coincidencia": 95.5,
+        "perdida_media_valor": 0.00333710008049261
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 25,
+      "semilla_entrenamiento": 66,
+      "semilla_evaluacion": 116,
+      "tiempo_segundos": 10.52124411800014,
+      "evaluacion": {
+        "victorias": 4266,
+        "empates": 862,
+        "derrotas": 4872,
+        "partidas": 10000,
+        "recompensa_media": -0.0606
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0034287531131646128
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 26,
+      "semilla_entrenamiento": 67,
+      "semilla_evaluacion": 117,
+      "tiempo_segundos": 11.102525031999903,
+      "evaluacion": {
+        "victorias": 4248,
+        "empates": 953,
+        "derrotas": 4799,
+        "partidas": 10000,
+        "recompensa_media": -0.0551
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0029999750001488646
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 27,
+      "semilla_entrenamiento": 68,
+      "semilla_evaluacion": 118,
+      "tiempo_segundos": 10.798271814000145,
+      "evaluacion": {
+        "victorias": 4267,
+        "empates": 899,
+        "derrotas": 4834,
+        "partidas": 10000,
+        "recompensa_media": -0.0567
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 185,
+        "porcentaje_coincidencia": 92.5,
+        "perdida_media_valor": 0.009777420941761443
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 28,
+      "semilla_entrenamiento": 69,
+      "semilla_evaluacion": 119,
+      "tiempo_segundos": 10.514544359000865,
+      "evaluacion": {
+        "victorias": 4331,
+        "empates": 893,
+        "derrotas": 4776,
+        "partidas": 10000,
+        "recompensa_media": -0.0445
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 189,
+        "porcentaje_coincidencia": 94.5,
+        "perdida_media_valor": 0.004787154599006737
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 29,
+      "semilla_entrenamiento": 70,
+      "semilla_evaluacion": 120,
+      "tiempo_segundos": 10.575439942999765,
+      "evaluacion": {
+        "victorias": 4270,
+        "empates": 909,
+        "derrotas": 4821,
+        "partidas": 10000,
+        "recompensa_media": -0.0551
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 187,
+        "porcentaje_coincidencia": 93.5,
+        "perdida_media_valor": 0.008394756267255395
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 30,
+      "semilla_entrenamiento": 71,
+      "semilla_evaluacion": 121,
+      "tiempo_segundos": 10.51717837400065,
+      "evaluacion": {
+        "victorias": 4261,
+        "empates": 911,
+        "derrotas": 4828,
+        "partidas": 10000,
+        "recompensa_media": -0.0567
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 186,
+        "porcentaje_coincidencia": 93.0,
+        "perdida_media_valor": 0.009657373596059539
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 31,
+      "semilla_entrenamiento": 72,
+      "semilla_evaluacion": 122,
+      "tiempo_segundos": 10.426859301999684,
+      "evaluacion": {
+        "victorias": 4281,
+        "empates": 900,
+        "derrotas": 4819,
+        "partidas": 10000,
+        "recompensa_media": -0.0538
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.001996934136284039
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 32,
+      "semilla_entrenamiento": 73,
+      "semilla_evaluacion": 123,
+      "tiempo_segundos": 10.640324261999922,
+      "evaluacion": {
+        "victorias": 4265,
+        "empates": 921,
+        "derrotas": 4814,
+        "partidas": 10000,
+        "recompensa_media": -0.0549
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 189,
+        "porcentaje_coincidencia": 94.5,
+        "perdida_media_valor": 0.004608112952907991
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 33,
+      "semilla_entrenamiento": 74,
+      "semilla_evaluacion": 124,
+      "tiempo_segundos": 10.519824623999739,
+      "evaluacion": {
+        "victorias": 4377,
+        "empates": 848,
+        "derrotas": 4775,
+        "partidas": 10000,
+        "recompensa_media": -0.0398
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.003062103493636502
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 34,
+      "semilla_entrenamiento": 75,
+      "semilla_evaluacion": 125,
+      "tiempo_segundos": 11.297941818999789,
+      "evaluacion": {
+        "victorias": 4391,
+        "empates": 835,
+        "derrotas": 4774,
+        "partidas": 10000,
+        "recompensa_media": -0.0383
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0033426688676571627
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 35,
+      "semilla_entrenamiento": 76,
+      "semilla_evaluacion": 126,
+      "tiempo_segundos": 10.7231393510001,
+      "evaluacion": {
+        "victorias": 4221,
+        "empates": 902,
+        "derrotas": 4877,
+        "partidas": 10000,
+        "recompensa_media": -0.0656
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.005314134818306033
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 36,
+      "semilla_entrenamiento": 77,
+      "semilla_evaluacion": 127,
+      "tiempo_segundos": 12.17198481000014,
+      "evaluacion": {
+        "victorias": 4337,
+        "empates": 884,
+        "derrotas": 4779,
+        "partidas": 10000,
+        "recompensa_media": -0.0442
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 187,
+        "porcentaje_coincidencia": 93.5,
+        "perdida_media_valor": 0.006634467834101283
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 37,
+      "semilla_entrenamiento": 78,
+      "semilla_evaluacion": 128,
+      "tiempo_segundos": 10.67978214499999,
+      "evaluacion": {
+        "victorias": 4315,
+        "empates": 921,
+        "derrotas": 4764,
+        "partidas": 10000,
+        "recompensa_media": -0.0449
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0023290000296920022
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 38,
+      "semilla_entrenamiento": 79,
+      "semilla_evaluacion": 129,
+      "tiempo_segundos": 10.490911404000144,
+      "evaluacion": {
+        "victorias": 4229,
+        "empates": 847,
+        "derrotas": 4924,
+        "partidas": 10000,
+        "recompensa_media": -0.0695
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 183,
+        "porcentaje_coincidencia": 91.5,
+        "perdida_media_valor": 0.0069623745597496255
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 39,
+      "semilla_entrenamiento": 80,
+      "semilla_evaluacion": 130,
+      "tiempo_segundos": 10.722839351999937,
+      "evaluacion": {
+        "victorias": 4255,
+        "empates": 876,
+        "derrotas": 4869,
+        "partidas": 10000,
+        "recompensa_media": -0.0614
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 191,
+        "porcentaje_coincidencia": 95.5,
+        "perdida_media_valor": 0.002690757843856974
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 40,
+      "semilla_entrenamiento": 81,
+      "semilla_evaluacion": 131,
+      "tiempo_segundos": 10.6059571830001,
+      "evaluacion": {
+        "victorias": 4280,
+        "empates": 957,
+        "derrotas": 4763,
+        "partidas": 10000,
+        "recompensa_media": -0.0483
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.0015037175598161057
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 41,
+      "semilla_entrenamiento": 82,
+      "semilla_evaluacion": 132,
+      "tiempo_segundos": 10.743552176999401,
+      "evaluacion": {
+        "victorias": 4254,
+        "empates": 916,
+        "derrotas": 4830,
+        "partidas": 10000,
+        "recompensa_media": -0.0576
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.006231763963173408
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 42,
+      "semilla_entrenamiento": 83,
+      "semilla_evaluacion": 133,
+      "tiempo_segundos": 10.53923244500038,
+      "evaluacion": {
+        "victorias": 4261,
+        "empates": 938,
+        "derrotas": 4801,
+        "partidas": 10000,
+        "recompensa_media": -0.054
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.001512175884480453
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 43,
+      "semilla_entrenamiento": 84,
+      "semilla_evaluacion": 134,
+      "tiempo_segundos": 10.870078369000112,
+      "evaluacion": {
+        "victorias": 4333,
+        "empates": 879,
+        "derrotas": 4788,
+        "partidas": 10000,
+        "recompensa_media": -0.0455
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.0022599766039161323
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 44,
+      "semilla_entrenamiento": 85,
+      "semilla_evaluacion": 135,
+      "tiempo_segundos": 10.506751493000593,
+      "evaluacion": {
+        "victorias": 4254,
+        "empates": 837,
+        "derrotas": 4909,
+        "partidas": 10000,
+        "recompensa_media": -0.0655
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 193,
+        "porcentaje_coincidencia": 96.5,
+        "perdida_media_valor": 0.0034566346482596765
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 45,
+      "semilla_entrenamiento": 86,
+      "semilla_evaluacion": 136,
+      "tiempo_segundos": 10.976454777000072,
+      "evaluacion": {
+        "victorias": 4238,
+        "empates": 903,
+        "derrotas": 4859,
+        "partidas": 10000,
+        "recompensa_media": -0.0621
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 189,
+        "porcentaje_coincidencia": 94.5,
+        "perdida_media_valor": 0.0037733367858275636
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 46,
+      "semilla_entrenamiento": 87,
+      "semilla_evaluacion": 137,
+      "tiempo_segundos": 10.578981804999785,
+      "evaluacion": {
+        "victorias": 4324,
+        "empates": 919,
+        "derrotas": 4757,
+        "partidas": 10000,
+        "recompensa_media": -0.0433
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 192,
+        "porcentaje_coincidencia": 96.0,
+        "perdida_media_valor": 0.004568925066272238
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 47,
+      "semilla_entrenamiento": 88,
+      "semilla_evaluacion": 138,
+      "tiempo_segundos": 11.199531449999995,
+      "evaluacion": {
+        "victorias": 4356,
+        "empates": 896,
+        "derrotas": 4748,
+        "partidas": 10000,
+        "recompensa_media": -0.0392
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 190,
+        "porcentaje_coincidencia": 95.0,
+        "perdida_media_valor": 0.002575073988882588
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 48,
+      "semilla_entrenamiento": 89,
+      "semilla_evaluacion": 139,
+      "tiempo_segundos": 10.737355749000017,
+      "evaluacion": {
+        "victorias": 4277,
+        "empates": 894,
+        "derrotas": 4829,
+        "partidas": 10000,
+        "recompensa_media": -0.0552
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 191,
+        "porcentaje_coincidencia": 95.5,
+        "perdida_media_valor": 0.003571818387510952
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 49,
+      "semilla_entrenamiento": 90,
+      "semilla_evaluacion": 140,
+      "tiempo_segundos": 10.696301654999843,
+      "evaluacion": {
+        "victorias": 4323,
+        "empates": 935,
+        "derrotas": 4742,
+        "partidas": 10000,
+        "recompensa_media": -0.0419
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 194,
+        "porcentaje_coincidencia": 97.0,
+        "perdida_media_valor": 0.002780718814120159
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    },
+    {
+      "episodios": 1000000,
+      "repeticion": 50,
+      "semilla_entrenamiento": 91,
+      "semilla_evaluacion": 141,
+      "tiempo_segundos": 10.553955149999638,
+      "evaluacion": {
+        "victorias": 4271,
+        "empates": 886,
+        "derrotas": 4843,
+        "partidas": 10000,
+        "recompensa_media": -0.0572
+      },
+      "comparacion": {
+        "estados": 200,
+        "coincidencias": 189,
+        "porcentaje_coincidencia": 94.5,
+        "perdida_media_valor": 0.004035644773581418
+      },
+      "visitas": {
+        "pares": 400,
+        "sin_visitas": 0
+      }
+    }
+  ],
+  "evaluaciones_pd": [
+    {
+      "victorias": 4295,
+      "empates": 955,
+      "derrotas": 4750,
+      "partidas": 10000,
+      "recompensa_media": -0.0455,
+      "repeticion": 1,
+      "semilla": 92
+    },
+    {
+      "victorias": 4370,
+      "empates": 903,
+      "derrotas": 4727,
+      "partidas": 10000,
+      "recompensa_media": -0.0357,
+      "repeticion": 2,
+      "semilla": 93
+    },
+    {
+      "victorias": 4212,
+      "empates": 940,
+      "derrotas": 4848,
+      "partidas": 10000,
+      "recompensa_media": -0.0636,
+      "repeticion": 3,
+      "semilla": 94
+    },
+    {
+      "victorias": 4296,
+      "empates": 928,
+      "derrotas": 4776,
+      "partidas": 10000,
+      "recompensa_media": -0.048,
+      "repeticion": 4,
+      "semilla": 95
+    },
+    {
+      "victorias": 4263,
+      "empates": 951,
+      "derrotas": 4786,
+      "partidas": 10000,
+      "recompensa_media": -0.0523,
+      "repeticion": 5,
+      "semilla": 96
+    },
+    {
+      "victorias": 4366,
+      "empates": 939,
+      "derrotas": 4695,
+      "partidas": 10000,
+      "recompensa_media": -0.0329,
+      "repeticion": 6,
+      "semilla": 97
+    },
+    {
+      "victorias": 4256,
+      "empates": 943,
+      "derrotas": 4801,
+      "partidas": 10000,
+      "recompensa_media": -0.0545,
+      "repeticion": 7,
+      "semilla": 98
+    },
+    {
+      "victorias": 4257,
+      "empates": 943,
+      "derrotas": 4800,
+      "partidas": 10000,
+      "recompensa_media": -0.0543,
+      "repeticion": 8,
+      "semilla": 99
+    },
+    {
+      "victorias": 4361,
+      "empates": 918,
+      "derrotas": 4721,
+      "partidas": 10000,
+      "recompensa_media": -0.036,
+      "repeticion": 9,
+      "semilla": 100
+    },
+    {
+      "victorias": 4415,
+      "empates": 910,
+      "derrotas": 4675,
+      "partidas": 10000,
+      "recompensa_media": -0.026,
+      "repeticion": 10,
+      "semilla": 101
+    },
+    {
+      "victorias": 4285,
+      "empates": 1014,
+      "derrotas": 4701,
+      "partidas": 10000,
+      "recompensa_media": -0.0416,
+      "repeticion": 11,
+      "semilla": 102
+    },
+    {
+      "victorias": 4327,
+      "empates": 952,
+      "derrotas": 4721,
+      "partidas": 10000,
+      "recompensa_media": -0.0394,
+      "repeticion": 12,
+      "semilla": 103
+    },
+    {
+      "victorias": 4185,
+      "empates": 952,
+      "derrotas": 4863,
+      "partidas": 10000,
+      "recompensa_media": -0.0678,
+      "repeticion": 13,
+      "semilla": 104
+    },
+    {
+      "victorias": 4256,
+      "empates": 983,
+      "derrotas": 4761,
+      "partidas": 10000,
+      "recompensa_media": -0.0505,
+      "repeticion": 14,
+      "semilla": 105
+    },
+    {
+      "victorias": 4214,
+      "empates": 993,
+      "derrotas": 4793,
+      "partidas": 10000,
+      "recompensa_media": -0.0579,
+      "repeticion": 15,
+      "semilla": 106
+    },
+    {
+      "victorias": 4322,
+      "empates": 943,
+      "derrotas": 4735,
+      "partidas": 10000,
+      "recompensa_media": -0.0413,
+      "repeticion": 16,
+      "semilla": 107
+    },
+    {
+      "victorias": 4222,
+      "empates": 925,
+      "derrotas": 4853,
+      "partidas": 10000,
+      "recompensa_media": -0.0631,
+      "repeticion": 17,
+      "semilla": 108
+    },
+    {
+      "victorias": 4267,
+      "empates": 938,
+      "derrotas": 4795,
+      "partidas": 10000,
+      "recompensa_media": -0.0528,
+      "repeticion": 18,
+      "semilla": 109
+    },
+    {
+      "victorias": 4336,
+      "empates": 937,
+      "derrotas": 4727,
+      "partidas": 10000,
+      "recompensa_media": -0.0391,
+      "repeticion": 19,
+      "semilla": 110
+    },
+    {
+      "victorias": 4171,
+      "empates": 989,
+      "derrotas": 4840,
+      "partidas": 10000,
+      "recompensa_media": -0.0669,
+      "repeticion": 20,
+      "semilla": 111
+    },
+    {
+      "victorias": 4342,
+      "empates": 919,
+      "derrotas": 4739,
+      "partidas": 10000,
+      "recompensa_media": -0.0397,
+      "repeticion": 21,
+      "semilla": 112
+    },
+    {
+      "victorias": 4279,
+      "empates": 959,
+      "derrotas": 4762,
+      "partidas": 10000,
+      "recompensa_media": -0.0483,
+      "repeticion": 22,
+      "semilla": 113
+    },
+    {
+      "victorias": 4306,
+      "empates": 967,
+      "derrotas": 4727,
+      "partidas": 10000,
+      "recompensa_media": -0.0421,
+      "repeticion": 23,
+      "semilla": 114
+    },
+    {
+      "victorias": 4290,
+      "empates": 933,
+      "derrotas": 4777,
+      "partidas": 10000,
+      "recompensa_media": -0.0487,
+      "repeticion": 24,
+      "semilla": 115
+    },
+    {
+      "victorias": 4290,
+      "empates": 916,
+      "derrotas": 4794,
+      "partidas": 10000,
+      "recompensa_media": -0.0504,
+      "repeticion": 25,
+      "semilla": 116
+    },
+    {
+      "victorias": 4255,
+      "empates": 947,
+      "derrotas": 4798,
+      "partidas": 10000,
+      "recompensa_media": -0.0543,
+      "repeticion": 26,
+      "semilla": 117
+    },
+    {
+      "victorias": 4259,
+      "empates": 958,
+      "derrotas": 4783,
+      "partidas": 10000,
+      "recompensa_media": -0.0524,
+      "repeticion": 27,
+      "semilla": 118
+    },
+    {
+      "victorias": 4318,
+      "empates": 942,
+      "derrotas": 4740,
+      "partidas": 10000,
+      "recompensa_media": -0.0422,
+      "repeticion": 28,
+      "semilla": 119
+    },
+    {
+      "victorias": 4232,
+      "empates": 961,
+      "derrotas": 4807,
+      "partidas": 10000,
+      "recompensa_media": -0.0575,
+      "repeticion": 29,
+      "semilla": 120
+    },
+    {
+      "victorias": 4340,
+      "empates": 904,
+      "derrotas": 4756,
+      "partidas": 10000,
+      "recompensa_media": -0.0416,
+      "repeticion": 30,
+      "semilla": 121
+    },
+    {
+      "victorias": 4291,
+      "empates": 926,
+      "derrotas": 4783,
+      "partidas": 10000,
+      "recompensa_media": -0.0492,
+      "repeticion": 31,
+      "semilla": 122
+    },
+    {
+      "victorias": 4300,
+      "empates": 972,
+      "derrotas": 4728,
+      "partidas": 10000,
+      "recompensa_media": -0.0428,
+      "repeticion": 32,
+      "semilla": 123
+    },
+    {
+      "victorias": 4335,
+      "empates": 902,
+      "derrotas": 4763,
+      "partidas": 10000,
+      "recompensa_media": -0.0428,
+      "repeticion": 33,
+      "semilla": 124
+    },
+    {
+      "victorias": 4369,
+      "empates": 903,
+      "derrotas": 4728,
+      "partidas": 10000,
+      "recompensa_media": -0.0359,
+      "repeticion": 34,
+      "semilla": 125
+    },
+    {
+      "victorias": 4230,
+      "empates": 962,
+      "derrotas": 4808,
+      "partidas": 10000,
+      "recompensa_media": -0.0578,
+      "repeticion": 35,
+      "semilla": 126
+    },
+    {
+      "victorias": 4379,
+      "empates": 916,
+      "derrotas": 4705,
+      "partidas": 10000,
+      "recompensa_media": -0.0326,
+      "repeticion": 36,
+      "semilla": 127
+    },
+    {
+      "victorias": 4267,
+      "empates": 970,
+      "derrotas": 4763,
+      "partidas": 10000,
+      "recompensa_media": -0.0496,
+      "repeticion": 37,
+      "semilla": 128
+    },
+    {
+      "victorias": 4379,
+      "empates": 911,
+      "derrotas": 4710,
+      "partidas": 10000,
+      "recompensa_media": -0.0331,
+      "repeticion": 38,
+      "semilla": 129
+    },
+    {
+      "victorias": 4236,
+      "empates": 908,
+      "derrotas": 4856,
+      "partidas": 10000,
+      "recompensa_media": -0.062,
+      "repeticion": 39,
+      "semilla": 130
+    },
+    {
+      "victorias": 4326,
+      "empates": 973,
+      "derrotas": 4701,
+      "partidas": 10000,
+      "recompensa_media": -0.0375,
+      "repeticion": 40,
+      "semilla": 131
+    },
+    {
+      "victorias": 4226,
+      "empates": 966,
+      "derrotas": 4808,
+      "partidas": 10000,
+      "recompensa_media": -0.0582,
+      "repeticion": 41,
+      "semilla": 132
+    },
+    {
+      "victorias": 4271,
+      "empates": 964,
+      "derrotas": 4765,
+      "partidas": 10000,
+      "recompensa_media": -0.0494,
+      "repeticion": 42,
+      "semilla": 133
+    },
+    {
+      "victorias": 4307,
+      "empates": 968,
+      "derrotas": 4725,
+      "partidas": 10000,
+      "recompensa_media": -0.0418,
+      "repeticion": 43,
+      "semilla": 134
+    },
+    {
+      "victorias": 4311,
+      "empates": 918,
+      "derrotas": 4771,
+      "partidas": 10000,
+      "recompensa_media": -0.046,
+      "repeticion": 44,
+      "semilla": 135
+    },
+    {
+      "victorias": 4246,
+      "empates": 927,
+      "derrotas": 4827,
+      "partidas": 10000,
+      "recompensa_media": -0.0581,
+      "repeticion": 45,
+      "semilla": 136
+    },
+    {
+      "victorias": 4370,
+      "empates": 915,
+      "derrotas": 4715,
+      "partidas": 10000,
+      "recompensa_media": -0.0345,
+      "repeticion": 46,
+      "semilla": 137
+    },
+    {
+      "victorias": 4360,
+      "empates": 911,
+      "derrotas": 4729,
+      "partidas": 10000,
+      "recompensa_media": -0.0369,
+      "repeticion": 47,
+      "semilla": 138
+    },
+    {
+      "victorias": 4320,
+      "empates": 926,
+      "derrotas": 4754,
+      "partidas": 10000,
+      "recompensa_media": -0.0434,
+      "repeticion": 48,
+      "semilla": 139
+    },
+    {
+      "victorias": 4367,
+      "empates": 921,
+      "derrotas": 4712,
+      "partidas": 10000,
+      "recompensa_media": -0.0345,
+      "repeticion": 49,
+      "semilla": 140
+    },
+    {
+      "victorias": 4247,
+      "empates": 981,
+      "derrotas": 4772,
+      "partidas": 10000,
+      "recompensa_media": -0.0525,
+      "repeticion": 50,
+      "semilla": 141
+    }
+  ]
+}
