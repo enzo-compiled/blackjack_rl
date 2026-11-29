@@ -9,7 +9,7 @@ estrategia para jugar Blackjack contra el crupier:
   usando primera visita y exploración epsilon-greedy.
 
 El objetivo es decidir cuándo pedir una carta y cuándo plantarse para maximizar
-la recompensa esperada. No se utilizan librerías de aprendizaje por refuerzo.
+la recompensa esperada.
 
 ## Reglas y estado
 
@@ -20,8 +20,7 @@ la recompensa esperada. No se utilizan librerías de aprendizaje por refuerzo.
   Es *usable* cuando cuenta como 11.
 - El crupier pide mientras su suma sea menor que 17 y se planta con 17,
   incluso con un as usable.
-- Las acciones son pedir o plantarse. No se incluyen dividir, doblar ni un
-  pago especial por blackjack natural.
+- Las acciones son pedir o plantarse.
 - Ganar entrega `+1`, perder `-1` y empatar `0`. Antes del final, la
   recompensa es `0`.
 - Si el jugador empieza con menos de 12, recibe cartas automáticamente hasta
@@ -45,8 +44,6 @@ Para ejecutar las pruebas:
 ```bash
 python -m unittest discover -s tests -v
 ```
-
-Si tu sistema usa `python3`, reemplaza `python` por `python3` en los comandos.
 
 ## Ejecutar la comparación
 
@@ -74,13 +71,13 @@ python main.py --episodios 100000 --partidas 10000 --repeticiones 3 --semilla 42
 | `--repeticiones` | Entrenamientos y evaluaciones con distintas semillas | 1 |
 | `--semilla` | Semilla base para generar los experimentos | 42 |
 | `--tablas` | Muestra las estrategias de PD y MC | Desactivada |
-| `--graficos` | Guarda gráficos PNG sin abrir ventanas | Desactivada |
+| `--graficos` | Guarda gráficos en formato PNG | Desactivada |
 | `--directorio-graficos` | Carpeta base para los gráficos | `graficos` |
 
 `--episodios`, `--partidas` y `--repeticiones` deben ser enteros positivos.
 Para ver las opciones disponibles, ejecuta `python main.py --help`.
 
-Para generar los gráficos:
+Ej para generar los gráficos:
 
 ```bash
 python main.py --repeticiones 3 --graficos --directorio-graficos graficos
@@ -93,16 +90,9 @@ sobrescribir ejecuciones anteriores. Su ruta se imprime al finalizar. Contiene:
   con y sin as usable, uno por repetición.
 - `resumen.png`: gráficos de líneas para recompensa media, tiempo y coincidencia
   entre políticas, y gráficos de puntos para victorias, empates y derrotas.
-  Cada punto de resultados representa una repetición; se incluye la referencia.
-
-El tiempo de PD se mide una sola vez y se muestra como línea horizontal; MC se
-vuelve a entrenar en cada repetición. Las líneas entre repeticiones comparan
-ejecuciones con semillas distintas: no representan evolución del entrenamiento.
-No se abren ventanas ni se requiere un entorno gráfico. Sin `--graficos` el
-programa funciona desde la consola sin importar Seaborn ni Matplotlib.
 
 En cada repetición se crea y entrena un nuevo agente MC. Durante el entrenamiento,
-epsilon disminuye desde `1.0` hasta un mínimo de `0.05`; la evaluación utiliza
+epsilon disminuye desde `1.0` hasta un mínimo de `0.05`. La evaluación utiliza
 la política resultante sin exploración ni actualización de valores. Si dos
 acciones tienen el mismo valor, se elige plantarse.
 
@@ -133,43 +123,14 @@ los medidos en el experimento original. PD se calcula una sola vez: aumentar
 los episodios de MC no cambia su política. Sus evaluaciones pueden variar por
 las partidas aleatorias.
 
-## Interpretar los resultados
-
-El programa muestra, para cada política:
-
-- **Victorias, empates y derrotas:** número y porcentaje de partidas.
-- **Recompensa media:** `(victorias - derrotas) / partidas`; cuanto mayor, mejor.
-- **Tiempo de PD:** construcción del modelo y cálculo de su política.
-- **Tiempo de MC:** inicialización y entrenamiento del agente.
-
-También compara MC con PD mediante:
-
-- **Coincidencia de acciones:** porcentaje de los 200 estados donde eligen lo
-  mismo. Todos los estados pesan igual, incluso los poco frecuentes.
-- **Pérdida media de valor por estado según PD:** diferencia entre el valor de
-  la mejor acción según PD y el de la acción elegida por MC, promediada sobre
-  los estados. Dos acciones distintas pueden tener valores muy cercanos.
-- **Pares estado-acción sin visitas:** de los 400 pares posibles, cuántos no
-  observó MC durante el entrenamiento.
-
-Con `--tablas`, cada fila es una suma del jugador y cada columna una carta
-visible del crupier; `11` representa un as. `P` significa pedir y `S` plantarse.
-Hay tablas separadas con y sin as usable.
-
-Las semillas de entrenamiento y evaluación son distintas en cada repetición y
-se imprimen en pantalla. Las tres políticas se evalúan con la misma semilla y
-las mismas reglas, pero las partidas no quedan necesariamente emparejadas:
-cada política puede pedir una cantidad distinta de cartas. Para el informe,
-repite el experimento con varias semillas y cantidades de episodios; los
-resultados de MC varían con el entrenamiento y los de evaluación son estimaciones.
 
 ## Archivos principales
 
 - `blackjack/enviroment.py`: reglas y simulación de partidas.
 - `blackjack/pd.py`: modelo probabilístico e iteración de valores.
-- `blackjack/mc.py`: control Monte Carlo de primera visita.
+- `blackjack/mc.py`: control Monte Carlo.
 - `blackjack/evaluation.py`: evaluación y comparación de políticas.
-- `blackjack/graficos.py`: visualizaciones con Seaborn.
+- `blackjack/graficos.py`: visualizaciones.
 - `main.py`: ejecución del experimento desde la línea de comandos.
 - `tests/`: pruebas del ambiente y de ambos métodos.
 
