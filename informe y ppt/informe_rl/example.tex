@@ -73,14 +73,17 @@ La implementación calcula la distribución de los resultados finales del
 crupier para cada carta visible, considerando las posibilidades de su carta
 oculta y de las cartas posteriores. A continuación evalúa las dos acciones
 del jugador con las probabilidades conocidas del modelo. La iteración de
-valores emplea la siguiente actualización:
+valores emplea la actualización
+\cite[sección 4.4, ecuación (4.10)]{suttonbarto2018}:
 
 \insertequation[\label{eqn:bellman-blackjack}]{
-V_{k+1}(s)=\max_{a}\sum_{s',r} p(s',r\mid s,a) \left[r+\gamma V_k(s')\right] 
+v_{k+1}(s)=\max_{a}\sum_{s',r} p(s',r\mid s,a) \left[r+\gamma v_k(s')\right]
 }
 
-Se utiliza $\gamma=1$ y, para un estado terminal, el valor futuro se considera
-cero. En cada iteración se calcula el valor esperado de pedir y de plantarse
+Aquí, $v_k(s)$ es el valor estimado del estado $s$ en la iteración $k$,
+$p(s',r\mid s,a)$ es la probabilidad de transición y $\gamma$ es el factor
+de descuento. Se utiliza $\gamma=1$ y, para un estado terminal, el valor
+futuro se considera cero. En cada iteración se calcula el valor esperado de pedir y de plantarse
 para todos los estados. El proceso termina cuando el mayor cambio entre
 valores sucesivos es inferior a $10^{-12}$, con un máximo de 1000 iteraciones.
 Finalmente, se selecciona la acción de mayor valor; ante un empate se elige
@@ -92,12 +95,19 @@ Monte Carlo registra los pares estado-acción de cada partida y
 actualiza sus estimaciones al finalizar el episodio. Se utiliza primera
 visita: cada par se actualiza una sola vez por episodio. Como las recompensas
 intermedias son cero y $\gamma=1$, el retorno $G$ para cada decisión coincide
-con la recompensa terminal. Para cada par, el promedio se actualiza como:
+con la recompensa terminal. El algoritmo de control Monte Carlo de primera
+visita actualiza el valor de acción como el promedio de los
+retornos observados tras la primera visita al par en cada episodio
+\cite[sección 5.4]{suttonbarto2018}:
 
 \insertequation[\label{eqn:mc-blackjack}]{
-N(s,a)\leftarrow N(s,a)+1,\qquad
-Q(s,a)\leftarrow Q(s,a)+\frac{G-Q(s,a)}{N(s,a)}
+Q(S_t,A_t)\leftarrow\operatorname{average}(\operatorname{Returns}(S_t,A_t))
 }
+
+En la implementación, este promedio se mantiene de forma incremental mediante
+un contador de visitas, sin almacenar una lista de retornos. Es una forma
+equivalente de calcular el promedio.
+\cite[sección 2.4 y ejercicio 5.4]{suttonbarto2018}.
 
 Durante el entrenamiento se usa una política $\epsilon$-greedy, con
 probabilidad $\epsilon$ se elige una acción al azar (exploración) y, en caso contrario, se
